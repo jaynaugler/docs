@@ -8,24 +8,30 @@ hide:
 
 <div class="hero__copy" markdown>
 
-<p class="hero__eyebrow">Personal docs &amp; playbooks</p>
+<p class="hero__eyebrow">Student dev notes</p>
 
-# Run your own <span class="hero__gradient">infrastructure</span>, without the guesswork
+# Notes from <span class="hero__gradient">QA to developer</span>
 
-Practical, battle-tested guides for self-hosting: from a fresh VPS to a locked-down, Coolify-powered platform behind Tailscale and Cloudflare.
+A growing collection of guides, notes and playbooks I write while learning software development. Written for future me, and shared in case it helps you.
 
-[Start the VPS guide](self-hosting/vps-setup/phase-one.md){ .md-button .md-button--primary }
-[Browse self-hosting](self-hosting/index.md){ .md-button .hero__secondary }
+[Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
+[Latest: VPS setup guide](self-hosting/vps-setup/phase-one.md){ .md-button .hero__secondary }
 
 </div>
+
+<div class="hero__media" markdown>
 
 <div class="hero__frame" markdown>
-![Hero image placeholder](assets/hero-placeholder.svg){ loading=eager }
+![Cartoon astronaut floating while working on a laptop](assets/hero.webp){ loading=eager }
 </div>
+
+<p class="hero__credit">Image by catalyststuff — <a href="https://www.magnific.com" target="_blank" rel="noopener">Magnific.com</a></p>
 
 </div>
 
-## Jump in
+</div>
+
+## Explore
 
 <div class="grid cards" markdown>
 
@@ -40,17 +46,5 @@ Practical, battle-tested guides for self-hosting: from a fresh VPS to a locked-d
     ---
 
     The hardened Coolify + Tailscale + Cloudflare playbook, step by step.
-
-- :lucide-layers: **[Architecture & Tool Stack](self-hosting/vps-setup/phase-one.md#1-architecture-tool-stack)**
-
-    ---
-
-    What each piece does and how they fit together.
-
-- :lucide-triangle-alert: **[Gotchas & War Stories](self-hosting/vps-setup/phase-one.md#4-gotchas-war-stories-save-yourself-hours)**
-
-    ---
-
-    Save yourself hours of debugging.
 
 </div>

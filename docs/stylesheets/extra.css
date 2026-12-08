@@ -382,10 +382,21 @@ body[data-md-color-scheme="default"] .hero__gradient {
   border: 1px solid var(--cat-hairline-strong);
   border-radius: 1rem;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1; /* hero.webp is 900x900 */
   box-shadow: 0 0 0 1px var(--cat-tint),
     0 20px 70px -20px var(--cat-glow),
     0 0 90px -30px var(--cat-glow-pink);
+}
+.hero__media {
+  width: 100%;
+  max-width: 30rem;
+  justify-self: center;
+}
+.hero__credit {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
 }
 .hero__frame p {
   margin: 0;
