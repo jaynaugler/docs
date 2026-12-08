@@ -3,6 +3,7 @@ site_name = "Docs"
 site_description = "A collection of markdown files to help myself and others."
 repo_url = "https://github.com/jaynaugler/docs"
 docs_dir = "docs"
+extra_css = ["stylesheets/extra.css"]
 site_dir = "site"
 
 nav = [
@@ -15,6 +16,21 @@ nav = [
 
 [project.theme]
 variant = "modern"
+font.text = "Inter"
+font.code = "JetBrains Mono"
+
+# Dark first: the first palette has no `media` query, so it applies to every
+# visitor regardless of OS preference. A toggle's name/icon describe the
+# action it performs (i.e. what you switch TO).
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to Masochist mode"
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Escape Masochist mode"
 
 [project.markdown_extensions]
 admonition = {}
@@ -24,6 +40,8 @@ def_list = {}
 tables = {}
 toc.permalink = true
 pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
 pymdownx.superfences = {}
 pymdownx.tabbed.alternate_style = true
 pymdownx.tasklist.custom_checkbox = true
