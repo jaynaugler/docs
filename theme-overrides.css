@@ -1,0 +1,55 @@
+/* Contrast fixes for Docsify's dark theme. Loaded after dark.css. */
+:root { --theme-color: #ff8f7a; }
+
+body, .sidebar { background-color: #1a1b1e; color: #e2e2e2; }
+.sidebar { border-right: 1px solid #2c2e33; }
+.sidebar ul li a { color: #d0d0d0; }
+.sidebar ul li a:hover { color: #fff; }
+.sidebar ul li.active > a { color: var(--theme-color); }
+.sidebar-nav strong { color: #f2f2f2; }
+.sidebar-toggle span { background-color: var(--theme-color); }
+body.close .sidebar-toggle { background-color: rgba(26, 27, 30, .9); }
+
+.markdown-section h1, .markdown-section h2, .markdown-section h3,
+.markdown-section h4, .markdown-section h5, .markdown-section strong { color: #f5f5f5; }
+.markdown-section h6 { color: #b8b8b8; }
+.markdown-section em { color: #c9d1d3; }
+.markdown-section blockquote { color: #c4c4c4; background: rgba(255, 255, 255, .04); padding: .1em 1em .1em 20px; }
+.markdown-section hr { border-bottom-color: #3a3d42; }
+.anchor span { color: inherit; }
+
+/* Code */
+.markdown-section code { background-color: #2a2d33; color: #f0c987; }
+.markdown-section pre, .markdown-section pre > code { background-color: #111214; color: #e6e6e6; }
+pre:after { color: #a8a8a8; }
+.markdown-section pre > code { border: 0; }
+.token.comment, .token.doctype, .token.prolog { color: #9aa0a6; }
+.token.punctuation { color: #b0b0b0; }
+.token.boolean, .token.number { color: #f0a05a; }
+.token.property { color: #e6bd5c; }
+.token.string, .token.control, .token.directive, .token.unit { color: #ff9b85; }
+.token.attr-name, .token.tag { color: #6cb2f5; }
+.token.entity, .token.url, .token.atrule, .token.regex, .token.statement,
+.style .token.string { color: #4fc3e8; }
+.token.variable { color: #7cbcf5; }
+.token.selector { color: #a3b1ff; }
+.token.keyword { color: #ff9248; }
+.token.important { color: #ff7a4d; }
+
+/* Tables */
+.markdown-section td, .markdown-section th { border-color: #3a3d42; color: #e2e2e2; }
+.markdown-section th { background-color: #2a2d33; color: #f5f5f5; }
+.markdown-section tr { border-top-color: #3a3d42; background-color: transparent; }
+.markdown-section tr:nth-child(2n) { background-color: #212328; }
+
+/* Callouts */
+.markdown-section p.tip { background-color: #212328; color: #e2e2e2; }
+.markdown-section p.tip code { background-color: #2a2d33; }
+.markdown-section p.tip em { color: #e2e2e2; }
+.markdown-section p.warn { background: rgba(255, 143, 122, .12); color: #f2f2f2; }
+
+/* Search */
+input[type=search] { background: #2a2d33; border-color: #3a3d42; color: #f0f0f0; }
+.sidebar .search { border-bottom-color: #2c2e33; }
+.search a, .search .matching-post h2 { color: #e2e2e2; }
+.search .search-keyword { color: var(--theme-color); }
