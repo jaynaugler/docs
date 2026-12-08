@@ -1,0 +1,10 @@
+site:
+  title: Docs
+  structure:
+    - type: space
+      key: space-self-hosting
+      title: Self-Hosting
+      path: self-hosting
+      default: true
+      content:
+        directory: ./self-hosting
