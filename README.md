@@ -1,3 +1,3 @@
-# docs
+# Docs
 
-A personal collection of Markdown documents I create for myself.
+A collection of markdown files to help myself and others.
