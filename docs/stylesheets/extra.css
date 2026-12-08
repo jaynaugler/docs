@@ -382,7 +382,8 @@ body[data-md-color-scheme="default"] .hero__gradient {
   border: 1px solid var(--cat-hairline-strong);
   border-radius: 1rem;
   overflow: hidden;
-  aspect-ratio: 1 / 1; /* hero.webp is 900x900 */
+  aspect-ratio: 4 / 5; /* taller than the square art: extra headroom */
+  background-color: #e8c0fd; /* flat backdrop colour of hero.webp: keeps padding seamless */
   box-shadow: 0 0 0 1px var(--cat-tint),
     0 20px 70px -20px var(--cat-glow),
     0 0 90px -30px var(--cat-glow-pink);
@@ -406,7 +407,7 @@ body[data-md-color-scheme="default"] .hero__gradient {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* never crop the art; spare height becomes backdrop */
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-md-color-scheme] * {
