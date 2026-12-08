@@ -14,14 +14,16 @@ Tick these off before opening your terminal:
 - [ ] **Cloudflare Account + Domain (only needed near the end):** You can complete Phases 1 through 7 (OS hardening, SSH rotation, Tailscale, OVH Edge Firewall, Coolify install, and IPv6 lockdown) without a domain.
   * *Timing tip:* If you already own a domain at another registrar (Namecheap, Porkbun, etc.), point its nameservers to Cloudflare **before** you start so DNS propagation finishes in the background. If you are buying a fresh domain directly through Cloudflare Registrar, it activates almost instantly and can wait until Phase 8.
 
-> **Note on Placeholders:** Replace these values with your own throughout the guide:
->
-> * `YOUR_VPS_IPV4` — Your VPS public IPv4 address from OVHcloud
-> * `YOUR_VPS_IPV6` — Your VPS public IPv6 address from OVHcloud
-> * `YOUR_TAILSCALE_IP` — Your VPS `100.x.y.z` Tailscale IPv4 address
-> * `youruser` — Your dedicated non-root Linux username
-> * `52222` — Your chosen custom SSH port (pick any high port between `49152` and `65535`)
-> * `yourdomain.com` — Your domain registered/managed on Cloudflare
+!!! note "Placeholders"
+
+    Replace these values with your own throughout the guide:
+
+    * `YOUR_VPS_IPV4` — Your VPS public IPv4 address from OVHcloud
+    * `YOUR_VPS_IPV6` — Your VPS public IPv6 address from OVHcloud
+    * `YOUR_TAILSCALE_IP` — Your VPS `100.x.y.z` Tailscale IPv4 address
+    * `youruser` — Your dedicated non-root Linux username
+    * `52222` — Your chosen custom SSH port (pick any high port between `49152` and `65535`)
+    * `yourdomain.com` — Your domain registered/managed on Cloudflare
 
 ## 1. Architecture & Tool Stack
 
@@ -69,7 +71,9 @@ Before running commands, it helps to understand *why* this architecture makes sp
 
 ## 3. Step-by-Step Build Guide
 
-> **Golden Rule — Never Lock Yourself Out:** Whenever you change SSH or firewall settings, **keep your working terminal open**. Always verify a fresh login in a *second* terminal window before closing your original session. If anything goes horribly wrong, OVHcloud provides an emergency browser-based KVM console in the Control Panel.
+!!! warning "Golden Rule — Never Lock Yourself Out"
+
+    Whenever you change SSH or firewall settings, **keep your working terminal open**. Always verify a fresh login in a *second* terminal window before closing your original session. If anything goes horribly wrong, OVHcloud provides an emergency browser-based KVM console in the Control Panel.
 
 ### Phase 1: Initial Login, Patching & Dedicated User
 
@@ -212,7 +216,9 @@ Before installing Docker or Coolify, seal your public IPv4 at OVHcloud's network
 
 In the OVHcloud Control Panel, go to **Bare Metal Cloud → Network → IP**, select your VPS IPv4, open the **Edge Firewall** tab, and add these 8 rules **in order** (add Sequence `19` last). Leave **Source (CIDR)** blank (`0.0.0.0/0`) and **Fragments** unchecked on all rules.
 
-> **Why rules 0, 1, and 2 matter:** OVHcloud's Edge Firewall is **stateless** (it inspects inbound packets without tracking outbound sessions). Without allowing `ESTABLISHED` TCP replies, source port `53` (DNS replies), and source port `123` (NTP time sync), your server will lose outbound internet access.
+!!! warning "Why rules 0, 1, and 2 matter"
+
+    OVHcloud's Edge Firewall is **stateless** (it inspects inbound packets without tracking outbound sessions). Without allowing `ESTABLISHED` TCP replies, source port `53` (DNS replies), and source port `123` (NTP time sync), your server will lose outbound internet access.
 
 | Sequence | Action | Protocol | Source Port | Dest. Port | TCP Option | Purpose |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |

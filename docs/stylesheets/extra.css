@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Catppuccin-inspired theme for Zensical (modern variant)
+   Sections: 1 Tokens · 2 Base · 3 Header · 4 Navigation · 5 Typography
+             6 Code · 7 Tabs · 8 Admonitions · 9 Tables · 10 Buttons
+             11 Cards · 12 Hero
+   Specificity: `body[data-md-color-scheme]` (0,1,1) beats the theme's
+   `[data-md-color-scheme]` (0,1,0), so no !important is needed.
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------
+   Tweak these to retheme. Everything below reads from them. */
+body[data-md-color-scheme="slate"] {
+  /* surfaces */
+  --md-default-bg-color: #13111c;            /* canvas */
+  --md-default-bg-color--light: #181523;
+  --md-default-bg-color--lighter: #211d31;
+  --md-default-bg-color--lightest: #2a2640;
+  --md-code-bg-color: #0e0c16;               /* crust-ish, elevated code */
+  --md-code-fg-color: #cdd6f4;
+  /* text */
+  --md-default-fg-color: #cdd6f4;            /* text */
+  --md-default-fg-color--light: #a6adc8;     /* subtext (AA on canvas) */
+  --md-default-fg-color--lighter: #7f849c;
+  --md-default-fg-color--lightest: #313244;
+  --md-typeset-color: #cdd6f4;
+  /* accents */
+  --md-primary-fg-color: #cba6f7;            /* mauve: links, indicators */
+  --md-primary-fg-color--light: #d9bffa;
+  --md-primary-fg-color--dark: #8839ef;
+  --md-primary-bg-color: #11111b;
+  --md-accent-fg-color: #f5c2e7;             /* pink: hover */
+  --md-accent-bg-color: #11111b;
+  --md-typeset-a-color: #cba6f7;
+  /* custom tokens */
+  --cat-solid: #7c3aed;                      /* filled buttons */
+  --cat-solid-text: #ffffff;
+  --cat-pink: #f5c2e7;
+  --cat-hairline: rgba(203, 166, 247, 0.16);
+  --cat-hairline-strong: rgba(203, 166, 247, 0.32);
+  --cat-tint: rgba(203, 166, 247, 0.10);
+  --cat-tint-pink: rgba(245, 194, 231, 0.10);
+  --cat-glow: rgba(136, 57, 239, 0.35);
+  --cat-glow-pink: rgba(245, 194, 231, 0.20);
+  --cat-header-bg: rgba(19, 17, 28, 0.72);
+  --cat-code-inline-fg: #f5c2e7;
+  --md-typeset-mark-color: rgba(245, 194, 231, 0.25);
+  --md-code-hl-color: rgba(203, 166, 247, 0.12);
+  --md-code-hl-color--light: rgba(203, 166, 247, 0.12);
+}
+
+/* "Masochist mode": Catppuccin Latte. Text accents use deepened variants so
+   links/hover stay >= 4.5:1 on #eff1f5; bright #ea76cb is decorative only. */
+body[data-md-color-scheme="default"] {
+  --md-default-bg-color: #eff1f5;
+  --md-default-bg-color--light: #e6e9ef;
+  --md-default-bg-color--lighter: #dce0e8;
+  --md-default-bg-color--lightest: #ccd0da;
+  --md-code-bg-color: #e6e9ef;
+  --md-code-fg-color: #4c4f69;
+  --md-default-fg-color: #4c4f69;
+  --md-default-fg-color--light: #5c5f77;
+  --md-default-fg-color--lighter: #6c6f85;
+  --md-default-fg-color--lightest: #ccd0da;
+  --md-typeset-color: #4c4f69;
+  --md-primary-fg-color: #8839ef;
+  --md-primary-fg-color--light: #a15df2;
+  --md-primary-fg-color--dark: #6d28d9;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #c2188f;
+  --md-accent-bg-color: #ffffff;
+  --md-typeset-a-color: #8839ef;
+  --cat-solid: #7c3aed;
+  --cat-solid-text: #ffffff;
+  --cat-pink: #ea76cb;
+  --cat-hairline: rgba(136, 57, 239, 0.16);
+  --cat-hairline-strong: rgba(136, 57, 239, 0.34);
+  --cat-tint: rgba(136, 57, 239, 0.08);
+  --cat-tint-pink: rgba(234, 118, 203, 0.12);
+  --cat-glow: rgba(136, 57, 239, 0.22);
+  --cat-glow-pink: rgba(234, 118, 203, 0.28);
+  --cat-header-bg: rgba(239, 241, 245, 0.78);
+  --cat-code-inline-fg: #8839ef;
+  --md-typeset-mark-color: rgba(234, 118, 203, 0.3);
+  --md-code-hl-color: rgba(136, 57, 239, 0.1);
+  --md-code-hl-color--light: rgba(136, 57, 239, 0.1);
+}
+
+/* 2. BASE ---------------------------------------------------------------- */
+body[data-md-color-scheme] {
+  --cat-radius: 0.75rem;
+  --md-text-font: "Inter";
+  --md-code-font: "JetBrains Mono";
+  background-color: var(--md-default-bg-color);
+}
+body[data-md-color-scheme] .md-typeset {
+  line-height: 1.7;
+}
+body[data-md-color-scheme] .md-typeset hr {
+  border-bottom-color: var(--cat-hairline);
+}
+body[data-md-color-scheme] ::selection {
+  background: var(--cat-glow);
+}
+
+/* 3. HEADER (frosted glass, sticky) -------------------------------------- */
+body[data-md-color-scheme] .md-header {
+  background-color: var(--cat-header-bg);
+  color: var(--md-default-fg-color);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--cat-hairline-strong), var(--cat-tint-pink), var(--cat-hairline-strong)) 1;
+  box-shadow: none;
+}
+body[data-md-color-scheme] .md-header--shadow {
+  box-shadow: 0 8px 30px -12px var(--cat-glow);
+}
+
+/* 4. NAVIGATION ---------------------------------------------------------- */
+body[data-md-color-scheme] .md-sidebar--primary {
+  border-right: 1px solid var(--cat-hairline);
+}
+body[data-md-color-scheme] .md-sidebar--secondary {
+  border-left: 1px solid var(--cat-hairline);
+}
+body[data-md-color-scheme] .md-nav__link {
+  border-radius: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+body[data-md-color-scheme] .md-nav__link:hover {
+  color: var(--md-accent-fg-color);
+}
+/* Active page / TOC entry: soft purple pill + purple-to-pink left bar */
+body[data-md-color-scheme] .md-nav__link--active {
+  color: var(--md-primary-fg-color);
+  background-color: var(--cat-tint);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 0 var(--md-primary-fg-color);
+  box-shadow: inset 3px 0 0 0 var(--md-primary-fg-color), -1px 0 12px -4px var(--cat-glow-pink);
+}
+body[data-md-color-scheme] .md-nav--secondary .md-nav__link--active {
+  background-color: var(--cat-tint-pink);
+}
+
+/* Search overlay */
+body[data-md-color-scheme] .md-search__button {
+  border: 1px solid var(--cat-hairline);
+  border-radius: 0.6rem;
+}
+body[data-md-color-scheme] .md-search__button:hover {
+  border-color: var(--cat-hairline-strong);
+}
+
+/* 5. TYPOGRAPHY ---------------------------------------------------------- */
+body[data-md-color-scheme] .md-typeset h1,
+body[data-md-color-scheme] .md-typeset h2,
+body[data-md-color-scheme] .md-typeset h3 {
+  letter-spacing: -0.025em;
+  color: var(--md-default-fg-color);
+}
+body[data-md-color-scheme] .md-typeset a {
+  text-underline-offset: 0.2em;
+}
+body[data-md-color-scheme] .md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+}
+/* Inline code: crisp tinted pill */
+body[data-md-color-scheme] .md-typeset :not(pre) > code {
+  background-color: var(--cat-tint);
+  color: var(--cat-code-inline-fg);
+  border: 1px solid var(--cat-hairline);
+  border-radius: 0.4rem;
+  padding: 0.1em 0.45em;
+}
+
+/* 6. CODE BLOCKS --------------------------------------------------------- */
+body[data-md-color-scheme] .md-typeset pre > code {
+  border-radius: var(--cat-radius);
+}
+body[data-md-color-scheme] .md-typeset .highlight,
+body[data-md-color-scheme] .md-typeset pre {
+  border-radius: var(--cat-radius);
+}
+body[data-md-color-scheme] .md-typeset .highlight pre {
+  border: 1px solid var(--cat-hairline);
+  background-color: var(--md-code-bg-color);
+}
+body[data-md-color-scheme] .md-clipboard:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* 7. TABS ---------------------------------------------------------------- */
+body[data-md-color-scheme] .md-typeset .tabbed-set > .tabbed-labels {
+  box-shadow: 0 -1px 0 var(--cat-hairline) inset;
+}
+body[data-md-color-scheme] .md-typeset .tabbed-labels > label:hover {
+  color: var(--md-accent-fg-color);
+}
+body[data-md-color-scheme] .md-typeset .tabbed-set > input:checked + label,
+body[data-md-color-scheme] .md-typeset .tabbed-set > input:nth-child(n):checked + label {
+  color: var(--md-primary-fg-color);
+}
+body[data-md-color-scheme] .md-typeset .tabbed-labels::before {
+  background: linear-gradient(90deg, var(--md-primary-fg-color), var(--cat-pink));
+  height: 2px;
+}
+
+/* 8. ADMONITIONS: soft tint + left accent, no heavy header bar ----------- */
+body[data-md-color-scheme] .md-typeset .admonition,
+body[data-md-color-scheme] .md-typeset details {
+  --adm: var(--md-primary-fg-color);
+  background-color: color-mix(in srgb, var(--adm) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--adm) 22%, transparent);
+  border-left: 3px solid var(--adm);
+  border-radius: var(--cat-radius);
+  box-shadow: none;
+}
+body[data-md-color-scheme] .md-typeset .admonition-title,
+body[data-md-color-scheme] .md-typeset summary {
+  background-color: transparent;
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+body[data-md-color-scheme] .md-typeset .admonition-title::before,
+body[data-md-color-scheme] .md-typeset summary::before {
+  background-color: var(--adm);
+}
+body[data-md-color-scheme] .md-typeset .admonition.note,
+body[data-md-color-scheme] .md-typeset .admonition.info { --adm: #7c3aed; }
+body[data-md-color-scheme="slate"] .md-typeset .admonition.note,
+body[data-md-color-scheme="slate"] .md-typeset .admonition.info { --adm: #cba6f7; }
+body[data-md-color-scheme] .md-typeset .admonition.tip,
+body[data-md-color-scheme] .md-typeset .admonition.success { --adm: #d946a8; }
+body[data-md-color-scheme="slate"] .md-typeset .admonition.tip,
+body[data-md-color-scheme="slate"] .md-typeset .admonition.success { --adm: #f5c2e7; }
+body[data-md-color-scheme] .md-typeset .admonition.warning,
+body[data-md-color-scheme] .md-typeset .admonition.question { --adm: #b45309; }
+body[data-md-color-scheme="slate"] .md-typeset .admonition.warning,
+body[data-md-color-scheme="slate"] .md-typeset .admonition.question { --adm: #f9e2af; }
+body[data-md-color-scheme] .md-typeset .admonition.danger,
+body[data-md-color-scheme] .md-typeset .admonition.failure,
+body[data-md-color-scheme] .md-typeset .admonition.bug { --adm: #d20f39; }
+body[data-md-color-scheme="slate"] .md-typeset .admonition.danger,
+body[data-md-color-scheme="slate"] .md-typeset .admonition.failure,
+body[data-md-color-scheme="slate"] .md-typeset .admonition.bug { --adm: #f38ba8; }
+
+/* 9. TABLES -------------------------------------------------------------- */
+body[data-md-color-scheme] .md-typeset table:not([class]) {
+  border: 1px solid var(--cat-hairline);
+  border-radius: var(--cat-radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+body[data-md-color-scheme] .md-typeset table:not([class]) th {
+  background-color: var(--cat-tint);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+body[data-md-color-scheme] .md-typeset table:not([class]) td,
+body[data-md-color-scheme] .md-typeset table:not([class]) th {
+  border-top: 1px solid var(--cat-hairline);
+}
+body[data-md-color-scheme] .md-typeset table:not([class]) tbody tr {
+  transition: background-color 0.15s ease;
+}
+body[data-md-color-scheme] .md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--cat-tint-pink);
+}
+
+/* 10. BUTTONS ------------------------------------------------------------ */
+body[data-md-color-scheme] .md-typeset .md-button {
+  border-radius: 0.65rem;
+  border: 1px solid var(--cat-hairline-strong);
+  color: var(--md-primary-fg-color);
+  font-weight: 600;
+  padding: 0.6em 1.3em;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+body[data-md-color-scheme] .md-typeset .md-button:hover,
+body[data-md-color-scheme] .md-typeset .md-button:focus-visible {
+  border-color: var(--cat-pink);
+  color: var(--md-accent-fg-color);
+  background-color: var(--cat-tint-pink);
+  box-shadow: 0 0 24px -6px var(--cat-glow-pink);
+  transform: translateY(-1px);
+}
+body[data-md-color-scheme] .md-typeset .md-button--primary {
+  background-color: var(--cat-solid);
+  border-color: var(--cat-solid);
+  color: var(--cat-solid-text);
+  box-shadow: 0 6px 24px -8px var(--cat-glow);
+}
+/* hover: soft pink fill with dark text (AA) */
+body[data-md-color-scheme] .md-typeset .md-button--primary:hover,
+body[data-md-color-scheme] .md-typeset .md-button--primary:focus-visible {
+  background-color: #f5c2e7;
+  border-color: #f5c2e7;
+  color: #11111b;
+}
+
+/* 11. CARDS -------------------------------------------------------------- */
+body[data-md-color-scheme] .md-typeset .grid.cards > ul > li,
+body[data-md-color-scheme] .md-typeset .grid > .card {
+  background-color: var(--md-default-bg-color--light);
+  border: 1px solid var(--cat-hairline);
+  border-radius: var(--cat-radius);
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+body[data-md-color-scheme] .md-typeset .grid.cards > ul > li:hover,
+body[data-md-color-scheme] .md-typeset .grid > .card:hover {
+  border-color: var(--cat-pink);
+  box-shadow: 0 0 0 1px var(--cat-tint-pink), 0 10px 40px -12px var(--cat-glow);
+  transform: translateY(-2px);
+}
+body[data-md-color-scheme] .md-typeset .grid.cards > ul > li > hr {
+  border-bottom-color: var(--cat-hairline);
+}
+body[data-md-color-scheme] .md-typeset .grid.cards .twemoji,
+body[data-md-color-scheme] .md-typeset .grid.cards svg {
+  color: var(--md-primary-fg-color);
+  fill: currentColor;
+}
+
+/* 12. HERO (docs/index.md) ----------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.5rem 0 2.5rem;
+}
+@media (min-width: 60em) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding: 3rem 0 3.5rem;
+  }
+}
+.hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2em 0.8em;
+  border: 1px solid var(--cat-hairline-strong);
+  border-radius: 999px;
+  background: var(--cat-tint);
+  color: var(--md-primary-fg-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.hero__gradient {
+  background: linear-gradient(90deg, var(--md-primary-fg-color), var(--cat-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+body[data-md-color-scheme="default"] .hero__gradient {
+  background-image: linear-gradient(90deg, #8839ef, #c2188f);
+}
+.hero__copy > p:not(.hero__eyebrow) {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  color: var(--md-default-fg-color--light);
+}
+.hero__copy .md-button {
+  margin: 0.5rem 0.5rem 0 0;
+}
+/* Hero image frame: rounded, hairline border, ambient glow */
+.hero__frame {
+  position: relative;
+  border: 1px solid var(--cat-hairline-strong);
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 1px var(--cat-tint),
+    0 20px 70px -20px var(--cat-glow),
+    0 0 90px -30px var(--cat-glow-pink);
+}
+.hero__frame p {
+  margin: 0;
+  height: 100%;
+}
+.hero__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-md-color-scheme] * {
+    transition: none;
+  }
+}
