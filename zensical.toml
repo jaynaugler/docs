@@ -1,0 +1,29 @@
+[project]
+site_name = "Docs"
+site_description = "A collection of markdown files to help myself and others."
+repo_url = "https://github.com/jaynaugler/docs"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Self-Hosting" = [
+    { "Overview" = "self-hosting/index.md" },
+    { "VPS Setup: Phase 1" = "self-hosting/vps-setup/phase-one.md" },
+  ] },
+]
+
+[project.theme]
+variant = "modern"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+def_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
