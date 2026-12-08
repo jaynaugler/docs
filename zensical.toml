@@ -3,7 +3,7 @@ site_name = "Docs"
 site_description = "A collection of markdown files to help myself and others."
 repo_url = "https://github.com/jaynaugler/docs"
 docs_dir = "docs"
-extra_css = ["stylesheets/extra.css?v=4"]
+extra_css = ["stylesheets/extra.css?v=5"]
 site_dir = "site"
 
 nav = [

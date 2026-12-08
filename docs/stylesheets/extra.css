@@ -283,7 +283,11 @@ body[data-md-color-scheme] .md-typeset .md-button:focus-visible {
   color: var(--md-accent-fg-color);
   background-color: var(--cat-tint-pink);
   box-shadow: 0 0 24px -6px var(--cat-glow-pink);
-  transform: translateY(-1px);
+}
+@media (hover: hover) {
+  body[data-md-color-scheme] .md-typeset .md-button:hover {
+    transform: translateY(-1px);
+  }
 }
 body[data-md-color-scheme] .md-typeset .md-button--primary {
   background-color: var(--cat-solid);
@@ -312,7 +316,12 @@ body[data-md-color-scheme] .md-typeset .grid.cards > ul > li:hover,
 body[data-md-color-scheme] .md-typeset .grid > .card:hover {
   border-color: var(--cat-pink);
   box-shadow: 0 0 0 1px var(--cat-tint-pink), 0 10px 40px -12px var(--cat-glow);
-  transform: translateY(-2px);
+}
+@media (hover: hover) {
+  body[data-md-color-scheme] .md-typeset .grid.cards > ul > li:hover,
+  body[data-md-color-scheme] .md-typeset .grid > .card:hover {
+    transform: translateY(-2px);
+  }
 }
 body[data-md-color-scheme] .md-typeset .grid.cards > ul > li > hr {
   border-bottom-color: var(--cat-hairline);
@@ -359,6 +368,8 @@ body[data-md-color-scheme] .md-typeset .grid.cards svg {
   letter-spacing: -0.035em;
 }
 .hero__gradient {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: linear-gradient(90deg, var(--md-primary-fg-color), var(--cat-pink));
   -webkit-background-clip: text;
   background-clip: text;
@@ -409,6 +420,31 @@ body[data-md-color-scheme="default"] .hero__gradient {
   height: 100%;
   object-fit: contain; /* never crop the art; spare height becomes backdrop */
 }
+/* Mobile / tablet: tighter stack, full-width CTAs, square image */
+@media (max-width: 59.99em) {
+  .hero {
+    gap: 1.25rem;
+    padding: 0.5rem 0 1.5rem;
+  }
+  .hero__copy > p:not(.hero__eyebrow) {
+    font-size: 1rem;
+  }
+  .hero__frame {
+    aspect-ratio: 1 / 1; /* matches the square art: no letterbox bars */
+  }
+  .hero__eyebrow,
+  .hero__credit {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 39.99em) {
+  .hero__copy .md-button {
+    display: block;
+    margin: 0.6rem 0 0;
+    text-align: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body[data-md-color-scheme] * {
     transition: none;
