@@ -1,4 +1,5 @@
-# Self-Hosting on an OVHcloud VPS: The Hardened Coolify + Tailscale + Cloudflare Playbook
+# Phase 1: Self-Hosting on an OVHcloud VPS
+## The Hardened Coolify + Tailscale + Cloudflare Playbook
 
 A practical, end-to-end guide to turning a fresh unmanaged Ubuntu 26.04 VPS on OVHcloud into a locked-down, self-hosted PaaS (like a private, flat-rate Vercel/Heroku) with automatic HTTPS, wildcard subdomains, zero public SSH exposure, and Cloudflare DDoS/WAF protection.
 
