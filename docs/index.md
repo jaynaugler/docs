@@ -8,11 +8,11 @@ hide:
 
 <div class="hero__copy" markdown>
 
-<p class="hero__eyebrow">Student dev notes</p>
+<p class="hero__eyebrow">Dev &amp; Ops Docs</p>
 
-# Notes from <span class="hero__gradient">QA to developer</span>
+# Things I got tired of <span class="hero__gradient">figuring out twice.</span>
 
-A growing collection of guides, notes and playbooks I write while learning software development. Written for future me, and shared in case it helps you.
+Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
 [Latest: VPS setup guide](self-hosting/vps-setup/phase-one.md){ .md-button .hero__secondary }
