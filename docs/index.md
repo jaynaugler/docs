@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: VPS setup guide](self-hosting/vps-setup/phase-one.md){ .md-button .hero__secondary }
+[Latest: VPS setup, Phase 2](self-hosting/vps-setup/phase-two.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -46,5 +46,11 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
     ---
 
     The hardened Coolify + Tailscale + Cloudflare playbook, step by step.
+
+- :lucide-sparkles: **[Phase 2: Coolify Day-2 Polish](self-hosting/vps-setup/phase-two.md)**
+
+    ---
+
+    Smoke test, auto-patching, Discord alerts, Docker cleanup, and backups in Coolify.
 
 </div>
