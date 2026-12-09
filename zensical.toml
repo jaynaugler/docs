@@ -11,6 +11,7 @@ nav = [
   { "Self-Hosting" = [
     { "Overview" = "self-hosting/index.md" },
     { "VPS Setup: Phase 1" = "self-hosting/vps-setup/phase-one.md" },
+    { "VPS Setup: Phase 2" = "self-hosting/vps-setup/phase-two.md" },
   ] },
 ]
 
