@@ -22,7 +22,7 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 <div class="hero__media" markdown>
 
 <div class="hero__frame" markdown>
-![Cartoon astronaut floating while working on a laptop](assets/hero.webp){ loading=eager }
+![Cartoon astronaut floating while working on a laptop](assets/hero.webp){ width=900 height=900 loading=eager fetchpriority=high srcset="assets/hero-480.webp 480w, assets/hero-720.webp 720w, assets/hero.webp 900w" sizes="(min-width: 60em) 30rem, 100vw" }
 </div>
 
 <p class="hero__credit">Image by catalyststuff — <a href="https://www.magnific.com" target="_blank" rel="noopener">Magnific.com</a></p>

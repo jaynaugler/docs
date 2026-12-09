@@ -85,11 +85,46 @@ body[data-md-color-scheme="default"] {
   --md-code-hl-color--light: rgba(136, 57, 239, 0.1);
 }
 
+/* 0. FONTS --------------------------------------------------------------- */
+/* Self-hosted (latin subset, variable weight): no third-party CSS request, so
+   nothing render-blocks on fonts.googleapis.com. font-display: swap + metric-
+   matched fallbacks keep text visible and minimise layout shift on swap. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New");
+  size-adjust: 99.9%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 /* 2. BASE ---------------------------------------------------------------- */
 body[data-md-color-scheme] {
   --cat-radius: 0.75rem;
-  --md-text-font: "Inter";
-  --md-code-font: "JetBrains Mono";
+  --md-text-font: "Inter", "Inter Fallback";
+  --md-code-font: "JetBrains Mono", "JetBrains Mono Fallback";
   background-color: var(--md-default-bg-color);
 }
 body[data-md-color-scheme] .md-typeset {

@@ -3,7 +3,7 @@ site_name = "Docs"
 site_description = "A collection of markdown files to help myself and others."
 repo_url = "https://github.com/jaynaugler/docs"
 docs_dir = "docs"
-extra_css = ["stylesheets/extra.css?v=5"]
+extra_css = ["stylesheets/extra.css?v=6"]
 site_dir = "site"
 
 nav = [
@@ -16,8 +16,8 @@ nav = [
 
 [project.theme]
 variant = "modern"
-font.text = "Inter"
-font.code = "JetBrains Mono"
+# Fonts are self-hosted via @font-face in extra.css (no Google Fonts request)
+font = false
 
 # Dark first: the first palette has no `media` query, so it applies to every
 # visitor regardless of OS preference. A toggle's name/icon describe the
