@@ -135,4 +135,6 @@ With Phase 2 wrapped up, your Coolify instance is self-maintaining, monitored, a
 
 - Setting up **off-site S3 backups** using **Cloudflare R2** (10 GB free, zero egress fees).
 - Deploying a **self-hosted PostgreSQL database** kept strictly internal to Docker.
-- Wiring up **Git push-to-deploy** (Vercel-style workflows without exposing your Coolify dashboard).
+
+!!! tip "Push-to-deploy now lives in Phase 2.5"
+    Git push-to-deploy without exposing your Coolify dashboard is covered in [Phase 2.5: Zero-Exposure CI/CD Pipeline](phase-two-five.md).
