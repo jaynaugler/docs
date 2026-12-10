@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: VPS setup, Phase 2](self-hosting/vps-setup/phase-two.md){ .md-button .hero__secondary }
+[Latest: VPS setup, Phase 2.5](self-hosting/vps-setup/phase-two-five.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -52,5 +52,11 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
     ---
 
     Smoke test, auto-patching, Discord alerts, Docker cleanup, and backups in Coolify.
+
+- :lucide-git-branch: **[Phase 2.5: Zero-Exposure CI/CD](self-hosting/vps-setup/phase-two-five.md)**
+
+    ---
+
+    Push-to-deploy with GitHub Actions, a container registry, and ephemeral Tailscale runners.
 
 </div>
