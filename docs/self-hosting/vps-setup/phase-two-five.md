@@ -7,6 +7,8 @@ description: "Wiring up GitHub Actions, a single GitLab Container Registry hub, 
 
 With Phase 1 and Phase 2 done, your VPS is hardened and self-maintaining. Now it's time to wire up **push-to-deploy** without giving up our zero-public-admin posture—and without letting heavy Node/TypeScript builds OOM your VPS.
 
+---
+
 ## Choose Your Own Adventure (The 4 Git Deployment Paths)
 
 Before diving in, let's be completely candid: **there are four totally valid ways to hook Git up to a Tailscale-only Coolify instance, and this guide deliberately chooses the hardest one (Option 3).**
@@ -41,25 +43,29 @@ git push (GitHub)
     * **GitLab Free** gives **10 GiB** of private container storage per project plus native automated tag cleanup, and lets you nest multiple apps inside a single `containers` project.
     * Combining them gives you the best of both free tiers while keeping your VPS strictly focused on running lightweight production containers.
 
+---
+
 ## 1. Create the GitLab Container Registry Hub (One-Time)
 
 We use one private GitLab project as a personal Docker Hub for all of your apps.
 
 1. In GitLab, create a new **private**, blank project named `containers` (no need to initialize with a README).
-   * Your apps will live at nested paths like `registry.gitlab.com/your-gitlab-user/containers/app-name`.
-   * *(Note: Using your GitLab username in the registry path is completely safe—usernames are public by design, while the private project blocks all unauthenticated pulls and pushes.)*
+    * Your apps will live at nested paths like `registry.gitlab.com/your-gitlab-user/containers/app-name`.
+    * *(Note: Using your GitLab username in the registry path is completely safe—usernames are public by design, while the private project blocks all unauthenticated pulls and pushes.)*
 2. **Enable automatic cleanup immediately** so old image layers never hit the 10 GiB limit:
-   * Go to **Settings → Packages and registries → Cleanup policies** and toggle it **On**.
-   * Set it to run **every day**, keep tags matching `latest`, keep the **5 most recent tags** per image, and remove older tags after **7 days**.
+    * Go to **Settings → Packages and registries → Cleanup policies** and toggle it **On**.
+    * Set it to run **every day**, keep tags matching `latest`, keep the **5 most recent tags** per image, and remove older tags after **7 days**.
 3. **Create two scoped Deploy Tokens** under **Settings → Repository → Deploy tokens** (save both usernames and passwords in your password manager right away):
-   * **VPS Pull Token:** Name it `vps-pull`, leave expiration blank, and check **only** `read_registry`.
-   * **CI Push Token:** Name it `gh-actions-push`, leave expiration blank, and check **both** `read_registry` and `write_registry`.
+    * **VPS Pull Token:** Name it `vps-pull`, leave expiration blank, and check **only** `read_registry`.
+    * **CI Push Token:** Name it `gh-actions-push`, leave expiration blank, and check **both** `read_registry` and `write_registry`.
 
 !!! warning "Gotcha: Refresh After Creating the First Token"
     GitLab's UI sometimes won't display the second token cleanly right after you create the first one. **Refresh the page** after saving `vps-pull`, then create `gh-actions-push`.
 
 !!! note "Container Registry vs. Package Registry"
     Leave `read_package_registry` and `write_package_registry` unchecked—we are dockerizing everything, so we only use the **Container Registry** (**Deploy → Container registry**).
+
+---
 
 ## 2. Log Your VPS Into GitLab Registry (One-Time)
 
@@ -82,52 +88,56 @@ sudo grep "registry.gitlab.com" /root/.docker/config.json
 
 Confirm `"registry.gitlab.com"` appears in the output.
 
+---
+
 ## 3. Lock Down Tailscale for Ephemeral CI (One-Time)
 
 By default, Tailscale lets every device talk to every other device. We'll restrict normal access to your human devices (`autogroup:member`) and lock CI runners (`tag:ci`) strictly to Coolify's API port (`8000`)—never SSH or your personal machines.
 
 1. Open the Tailscale Admin Console → **Access controls → JSON Editor** and update your policy (replace `VPS_TAILSCALE_IP` with your VPS's `100.x.x.x` address):
 
-```json
-{
-  "tagOwners": {
-    "tag:ci": ["autogroup:admin"]
-  },
-  "grants": [
+    ```json
     {
-      "src": ["autogroup:member"],
-      "dst": ["*"],
-      "ip": ["*"]
-    },
-    {
-      "src": ["tag:ci"],
-      "dst": ["VPS_TAILSCALE_IP"],
-      "ip": ["tcp:8000"]
+      "tagOwners": {
+        "tag:ci": ["autogroup:admin"]
+      },
+      "grants": [
+        {
+          "src": ["autogroup:member"],
+          "dst": ["*"],
+          "ip": ["*"]
+        },
+        {
+          "src": ["tag:ci"],
+          "dst": ["VPS_TAILSCALE_IP"],
+          "ip": ["tcp:8000"]
+        }
+      ]
     }
-  ]
-}
-```
+    ```
 
 2. Click **Save** and confirm `ssh ovh-vps` still works normally.
 3. Generate an OAuth client under **Settings → Trust credentials** (OAuth clients) so you never have to rotate 90-day static auth keys:
-   * Give it a description (e.g., `github-actions-deploy`).
-   * Under **Keys**, enable **Auth Keys → Write** (note: selecting **Write** automatically includes **Read**, which is expected and fine).
-   * Assign the tag **`tag:ci`** and click **Generate**.
-   * Save the **Client ID** and **Client Secret** (`tskey-client-...`) in your password manager.
+    * Give it a description (e.g., `github-actions-deploy`).
+    * Under **Keys**, enable **Auth Keys → Write** (note: selecting **Write** automatically includes **Read**, which is expected and fine).
+    * Assign the tag **`tag:ci`** and click **Generate**.
+    * Save the **Client ID** and **Client Secret** (`tskey-client-...`) in your password manager.
 
 !!! warning "Gotcha: Missing `Auth Keys → Write` Causes a `404`"
     `tailscale/github-action@v3` requires **Auth Keys → Write** with `tag:ci` attached. If you only grant Device permissions, GitHub Actions will loop and fail with `Status: 404, Message: "not found"`.
+
+---
 
 ## 4. Enable Coolify's Deploy-Only API (One-Time)
 
 1. In Coolify, go to **Keys & Tokens → API tokens** and enable **API Access**.
 2. You will see a warning: *"API access is open to every source."* Set **Allowed IPs** to Tailscale's full CGNAT range:
-   * `100.64.0.0/10`
-   * *(Do **not** enter a single IP—ephemeral GitHub Actions runners get a brand-new `100.x.x.x` IP on every run.)*
+    * `100.64.0.0/10`
+    * *(Do **not** enter a single IP—ephemeral GitHub Actions runners get a brand-new `100.x.x.x` IP on every run.)*
 3. Create a new API token named `gh-actions-deploy`:
-   * Select **only** the **`deploy`** permission.
-   * Set expiration to **Never** (safe here because it's `deploy`-only and locked to Tailscale).
-   * Save the token in your password manager.
+    * Select **only** the **`deploy`** permission.
+    * Set expiration to **Never** (safe here because it's `deploy`-only and locked to Tailscale).
+    * Save the token in your password manager.
 
 **Verify (Dry Run):**
 From your local machine over Tailscale, send a `POST` request without an app UUID:
@@ -141,6 +151,8 @@ curl -i -X POST \
 !!! success "Expected Result: HTTP `400`"
     Getting `HTTP/1.1 400 Bad Request` with `{"message":"You must provide uuid or tag"}` is a **100% pass**—it proves your request cleared Tailscale, Coolify's `100.64.0.0/10` IP allowlist, and Bearer token authentication.
     *(Note: Leaving off `-X POST` returns `405 Method Not Allowed`, because `/api/v1/deploy` rejects `GET` requests.)*
+
+---
 
 ## 5. End-to-End Plumbing Test (`pipeline-test`)
 
@@ -267,6 +279,8 @@ git push -u origin main
     4. **Browser:** Open `https://test.yourdomain.com` and confirm **Plumbing works — v1** loads over Cloudflare HTTPS.
 
 Finally, bump `v1` to `v2` in `index.html`, commit, and push. Confirm `https://test.yourdomain.com` updates automatically within ~30 seconds without touching Coolify, and verify no lingering `tag:ci` runner remains in **Tailscale → Machines**. Once verified, delete the throwaway `pipeline-test` resource in Coolify, its folder in GitLab's Container Registry, and the test GitHub repo.
+
+---
 
 ## Phase 2.5 Gotchas Summary
 
