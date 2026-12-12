@@ -292,3 +292,6 @@ Finally, bump `v1` to `v2` in `index.html`, commit, and push. Confirm `https://t
 | **Coolify API `405 Method Not Allowed`** | Plain `curl` sends `GET`, which `/api/v1/deploy` rejects. | Always pass `-X POST` in both manual tests and `deploy.yml`. |
 | **Coolify API `Allowed IPs` with static IP** | Ephemeral CI runners get blocked with `403`. | Allowlist Tailscale's full CGNAT range: `100.64.0.0/10`. |
 | **Harmless `sudo -E` warning in Actions** | GitHub Ubuntu runners print `'-E' is ignored` during Tailscale setup. | Safe to ignore as long as the step exits green. |
+
+!!! tip "Deploying a new project?"
+    The per-project checklist lives in [Deploy a New Project](../../deployment/deploy-a-new-project.md).
