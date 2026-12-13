@@ -25,7 +25,7 @@
 
     // One group per nested section in the nav; top-level pages (Home) are skipped.
     Array.prototype.forEach.call(list.children, function (li) {
-      var sub = li.querySelector(":scope > nav .md-nav__list");
+      var sub = li.querySelector(":scope > nav:not(.md-nav--secondary) > .md-nav__list");
       var label = li.querySelector(":scope > label");
       if (!sub || !label) return;
 
@@ -41,6 +41,7 @@
       links.className = "cat-menu__sub";
 
       Array.prototype.forEach.call(sub.querySelectorAll("a.md-nav__link"), function (a) {
+        if (a.closest(".md-nav--secondary")) return; // skip "On this page" entries
         var row = document.createElement("li");
         var link = document.createElement("a");
         link.href = a.href;
@@ -100,7 +101,7 @@
     item.appendChild(panel);
 
     // Plain "Home" link beside the menu, taken from the first top-level nav page.
-    var homeSrc = list.querySelector(":scope > .md-nav__item:not(.md-nav__item--nested) > a.md-nav__link");
+    var homeSrc = list.querySelector(":scope > .md-nav__item > a.md-nav__link");
     if (homeSrc) {
       var home = document.createElement("a");
       home.className = "cat-menu__trigger";

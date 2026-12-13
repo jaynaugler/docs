@@ -4,7 +4,7 @@ site_description = "A collection of markdown files to help myself and others."
 repo_url = "https://github.com/jaynaugler/docs"
 docs_dir = "docs"
 extra_css = ["stylesheets/extra.css?v=10"]
-extra_javascript = ["javascripts/header-menu.js?v=4"]
+extra_javascript = ["javascripts/header-menu.js?v=5"]
 site_dir = "site"
 
 nav = [
