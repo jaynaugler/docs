@@ -31,7 +31,7 @@ Tick these off before opening your terminal:
     * `YOUR_VPS_IPV6` — Your VPS public IPv6 address from OVHcloud
     * `YOUR_TAILSCALE_IP` — Your VPS `100.x.y.z` Tailscale IPv4 address
     * `youruser` — Your dedicated non-root Linux username
-    * `52222` — Your chosen custom SSH port (pick any high port between `49152` and `65535`)
+    * `53333` — Your chosen custom SSH port (pick any high port between `49152` and `65535`)
     * `yourdomain.com` — Your domain registered/managed on Cloudflare
 
 ---
@@ -50,7 +50,7 @@ PUBLIC VISITORS (HTTPS)
 
 ADMIN ACCESS (PRIVATE ONLY)
   Desktop / Laptop ──▶ Tailscale WireGuard Tunnel (UDP 41641)
-                         ├──▶ SSH on custom port 52222 (Ed25519 key in ~/.ssh/ovh/)
+                         ├──▶ SSH on custom port 53333 (Ed25519 key in ~/.ssh/ovh/)
                          └──▶ Coolify Dashboard on http://YOUR_TAILSCALE_IP:8000
 ```
 
@@ -70,7 +70,7 @@ ADMIN ACCESS (PRIVATE ONLY)
 Before running commands, it helps to understand *why* this architecture makes specific trade-offs:
 
 * **Tailscale-only SSH & Dashboard (and skipping Fail2ban):** Because UFW and OVHcloud's Edge Firewall drop all public traffic to SSH and Coolify (`8000`, `6001`, `6002`), automated internet scanners can never reach `sshd`. Skipping Fail2ban avoids unnecessary daemon overhead on a sandbox where no public SSH traffic exists to ban.
-* **Rotating the SSH port *even behind Tailscale*:** Moving SSH off port `22` to a high port (e.g., `52222`) adds clean defense-in-depth in case a firewall rule is ever temporarily relaxed.
+* **Rotating the SSH port *even behind Tailscale*:** Moving SSH off port `22` to a high port (e.g., `53333`) adds clean defense-in-depth in case a firewall rule is ever temporarily relaxed.
 * **Isolated `~/.ssh/ovh/` keys per machine:** Instead of reusing a default `~/.ssh/id_ed25519` key or copying a private key from desktop to laptop, each device generates its own dedicated keypair inside `~/.ssh/ovh/`. If a laptop is ever lost or stolen, you delete a single line from `~/.ssh/authorized_keys` on the server without locking out your desktop.
 * **OVHcloud Edge Firewall is mandatory with Docker:** Docker writes `iptables` NAT and `FORWARD` rules that execute *before* UFW's `INPUT` chain. Even if UFW denies port `8000`, Docker exposes published container ports to the public IPv4 internet anyway. OVHcloud's Edge Firewall runs outside the VM, so Docker cannot bypass it.
 * **Fixing IPv6 with `DOCKER-USER` instead of editing Netplan:** OVHcloud's Edge Firewall is IPv4-only. Rather than fighting `cloud-init` and Netplan (where a YAML typo can break networking), we leave OS IPv6 intact, skip `AAAA` records in Cloudflare, and drop unsolicited public IPv6 traffic to Docker containers via `/etc/ufw/after6.rules`.
@@ -144,7 +144,7 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
 
     ```bash
     sudo tee /etc/ssh/sshd_config.d/00-hardening.conf > /dev/null <<'EOF'
-    Port 52222
+    Port 53333
     PermitRootLogin no
     PasswordAuthentication no
     PubkeyAuthentication yes
@@ -164,9 +164,9 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
     ```
 
 !!! success "Verify"
-    * Run `sudo ss -tlnp | grep -E "52222|ssh"` — confirm `sshd` listens on `52222` and **not** `22`.
+    * Run `sudo ss -tlnp | grep -E "53333|ssh"` — confirm `sshd` listens on `53333` and **not** `22`.
     * Run `sudo sshd -T | grep -E "permitrootlogin|passwordauthentication"` — both must return `no`.
-    * In a second terminal, confirm `ssh -i ~/.ssh/ovh/id_ed25519 -p 52222 youruser@YOUR_VPS_IPV4` logs in cleanly without a password prompt.
+    * In a second terminal, confirm `ssh -i ~/.ssh/ovh/id_ed25519 -p 53333 youruser@YOUR_VPS_IPV4` logs in cleanly without a password prompt.
 
 ### Step 3: Tailscale & Initial Host Firewall (UFW)
 
@@ -191,7 +191,7 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
     In a second terminal on your local machine (with Tailscale running):
 
     ```bash
-    ssh -i ~/.ssh/ovh/id_ed25519 -p 52222 youruser@YOUR_TAILSCALE_IP
+    ssh -i ~/.ssh/ovh/id_ed25519 -p 53333 youruser@YOUR_TAILSCALE_IP
     ```
 
 4. **Lock UFW down to Tailscale only:**
@@ -200,7 +200,7 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
     sudo apt install -y ufw
     sudo ufw default deny incoming
     sudo ufw default allow outgoing
-    sudo ufw allow in on tailscale0 to any port 52222 proto tcp
+    sudo ufw allow in on tailscale0 to any port 53333 proto tcp
     sudo ufw allow 41641/udp
     sudo ufw enable
     ```
@@ -213,7 +213,7 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
     Host ovh-vps
         HostName YOUR_TAILSCALE_IP
         User youruser
-        Port 52222
+        Port 53333
         IdentityFile ~/.ssh/ovh/id_ed25519
     ```
 
@@ -221,7 +221,7 @@ OVHcloud disables `root` SSH login by default and emails a one-time password lin
 
 !!! success "Verify"
     * `ssh ovh-vps` logs straight in over Tailscale.
-    * `ssh -i ~/.ssh/ovh/id_ed25519 -p 52222 youruser@YOUR_VPS_IPV4` hangs and times out (public SSH is dead).
+    * `ssh -i ~/.ssh/ovh/id_ed25519 -p 53333 youruser@YOUR_VPS_IPV4` hangs and times out (public SSH is dead).
     * `sudo ss -tulpn | awk '{print $1, $5, $7}'` shows only `sshd`, `tailscaled`, local `systemd-resolve` (`127.0.0.53`), `chronyd` (`127.0.0.1`), and DHCP (`68/udp`).
 
 ### Step 4: OVHcloud Edge Network Firewall (Stateless IPv4)
@@ -258,7 +258,7 @@ Coolify manages its own host (`localhost`) by SSHing from inside its container t
 
     ```bash
     sudo tee /etc/ssh/sshd_config.d/00-hardening.conf > /dev/null <<'EOF'
-    Port 52222
+    Port 53333
     PasswordAuthentication no
     PubkeyAuthentication yes
     KbdInteractiveAuthentication no
@@ -281,8 +281,8 @@ Coolify manages its own host (`localhost`) by SSHing from inside its container t
     sudo ufw allow 443/tcp
 
     # Coolify container -> host SSH on custom port
-    sudo ufw allow from 10.0.0.0/8 to any port 52222 proto tcp
-    sudo ufw allow from 172.16.0.0/12 to any port 52222 proto tcp
+    sudo ufw allow from 10.0.0.0/8 to any port 53333 proto tcp
+    sudo ufw allow from 172.16.0.0/12 to any port 53333 proto tcp
 
     # Coolify Sentinel container -> host API on port 8000
     sudo ufw allow from 10.0.0.0/8 to any port 8000 proto tcp
@@ -319,7 +319,7 @@ Coolify manages its own host (`localhost`) by SSHing from inside its container t
 3. **Point `localhost` to your custom SSH port:**
 
     * In Coolify, go to **Servers → localhost → General**.
-    * Change **SSH Port** from `22` to `52222`, click **Save**, then click **Validate Server**.
+    * Change **SSH Port** from `22` to `53333`, click **Save**, then click **Validate Server**.
 
 4. **Ensure Sentinel & Traefik are healthy:**
     Because initial boot tried port `22`, Traefik may briefly show `exited` and Sentinel may show `out of sync`.
@@ -345,7 +345,7 @@ Never assume firewall rules work—probe your server from the outside.
 1. **Scan your public IPv4 from your local workstation:**
 
     ```bash
-    for p in 22 80 443 5432 6001 6002 6379 8000 52222; do
+    for p in 22 80 443 5432 6001 6002 6379 8000 53333; do
       nc -zv -w 2 YOUR_VPS_IPV4 $p 2>&1
     done
     ```
@@ -391,7 +391,7 @@ Never assume firewall rules work—probe your server from the outside.
 
 !!! success "Verify"
     * Run `sudo ip6tables -S DOCKER-USER` and `sudo ip6tables -L FORWARD -n --line-numbers | head -n 5` — confirm `DOCKER-USER` is rule `1` ahead of `DOCKER-FORWARD`.
-    * Test your public IPv6 ports (`80`, `8000`, `52222`) using `nc -6` (or an online IPv6 port scanner if your home ISP doesn't support IPv6) — all should report closed/offline.
+    * Test your public IPv6 ports (`80`, `8000`, `53333`) using `nc -6` (or an online IPv6 port scanner if your home ISP doesn't support IPv6) — all should report closed/offline.
     * Run `curl -I http://YOUR_VPS_IPV4` from your local machine — should return `HTTP/1.1 503 Service Unavailable` (Coolify's Traefik error page, *not* a Coolify login screen).
 
 ### Step 8: Cloudflare Wildcard DNS & Smoke Test
@@ -505,7 +505,7 @@ Because password SSH is disabled, `ssh-copy-id` will not work from a new machine
     Host ovh-vps
         HostName YOUR_TAILSCALE_IP
         User youruser
-        Port 52222
+        Port 53333
         IdentityFile ~/.ssh/ovh/id_ed25519
     ```
 
@@ -526,7 +526,7 @@ Because password SSH is disabled, `ssh-copy-id` will not work from a new machine
 | **OVHcloud Edge Firewall is stateless & IPv4-only** | Enabling a catch-all `DENY` breaks `apt`, `curl`, and Docker pulls unless return traffic is explicitly allowed. | Add `TCP ESTABLISHED` (seq 0), `UDP src 53` (seq 1), and `UDP src 123` (seq 2) before `DENY IPv4` (seq 19). |
 | **Docker bypasses UFW on IPv4 *and* IPv6** | Coolify's IPv6 Docker network injects `ip6tables` DNAT rules exposing ports `8000`, `6001`, `6002`, and `8080` publicly, bypassing UFW and OVH's IPv4-only Edge Firewall. | Drop unsolicited inbound `ens3` forwarded traffic in `DOCKER-USER` inside `/etc/ufw/after6.rules`. |
 | **Home ISP without IPv6 hides IPv6 leaks** | `nc -6` from home returns `Network is unreachable`, giving a false sense of safety. | Audit `sudo ip6tables -t nat -L -n` on the VPS and verify externally with a web-based IPv6 port scanner. |
-| **Coolify installer `PermitRootLogin` warning** | Installer prints `! SSH PermitRootLogin is disabled` even though `Match Address` is configured correctly. | Harmless false positive—the script checks `sshd -T` without a source IP. Just update port to `52222` in Coolify UI and click **Validate Server**. |
+| **Coolify installer `PermitRootLogin` warning** | Installer prints `! SSH PermitRootLogin is disabled` even though `Match Address` is configured correctly. | Harmless false positive—the script checks `sshd -T` without a source IP. Just update port to `53333` in Coolify UI and click **Validate Server**. |
 | **Sentinel `out of sync` / Traefik `exited`** | Sentinel tries pushing to `host.docker.internal:8000` and gets blocked by UFW; initial boot couldn't SSH on port `22`. | Allow `10.0.0.0/8` and `172.16.0.0/12` to port `8000` in UFW, then Sync Sentinel / Start Proxy in Coolify UI. |
 | **Empty Traefik proxy logs** | Looks like nothing loaded after adding `cloudflare-origin.yaml`. | Normal—Traefik logs at `ERROR` level by default. Verify positively with `openssl s_client`. |
 | **Cloudflare Free Tier wildcard depth** | `dev.app.yourdomain.com` throws a TLS error under Orange Cloud. | Cloudflare's free Universal SSL wildcard only covers one subdomain level (`*.yourdomain.com`). Keep subdomains flat (`dev-app.yourdomain.com`). |
