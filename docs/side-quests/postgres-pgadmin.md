@@ -13,8 +13,8 @@ This guide assumes the VPS, Coolify, and CI/CD pipeline from [Phase 1](../self-h
 4. Local pgAdmin 4 alongside a local PostgreSQL server.
 5. The day-to-day workflow for stateful apps.
 
-!!! warning "Backups Not Covered Yet"
-    This guide does not set up backups. Off-site backups to Cloudflare R2 are the next step in [Phase 3](../self-hosting/vps-setup/phase-three.md). Don't store data you can't lose in `postgres-primary` until they are in place.
+!!! warning "Set Up Backups Before Storing Real Data"
+    This guide does not set up backups. Off-site backups to Cloudflare R2 are covered in [Phase 3](../self-hosting/vps-setup/phase-three.md#5-configure-scheduled-backups-free-tier-retention-caps) (step 5B covers `postgres-primary`). Don't store data you can't lose in `postgres-primary` until they are in place.
 
 ---
 
@@ -300,4 +300,4 @@ If a migration fails, `&&` aborts before the web server starts, the container's 
 
 - [Deploy a New Project](deploy-a-new-project.md): the per-project checklist this guide plugs into.
 - [Phase 2.5: Zero-Exposure CI/CD](../self-hosting/vps-setup/phase-two-five.md): why CI runners can only reach Coolify's API port.
-- [Phase 3: Data, Backups, Monitoring & Mail](../self-hosting/vps-setup/phase-three.md): off-site backups are next.
+- [Phase 3: Data, Backups, Monitoring & Mail](../self-hosting/vps-setup/phase-three.md): off-site R2 backups for `postgres-primary` and Coolify.

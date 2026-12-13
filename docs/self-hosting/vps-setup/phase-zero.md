@@ -31,7 +31,7 @@ This documents **one person's working infrastructure**, written down so it can b
 | [Phase 1: VPS Setup](phase-one.md) | A hardened Ubuntu VPS with Tailscale-only admin access, Coolify, and Cloudflare in front. |
 | [Phase 2: Day-2 Polish](phase-two.md) | Smoke test, auto-patching, Discord alerts, Docker cleanup, and local backups. |
 | [Phase 2.5: Zero-Exposure CI/CD](phase-two-five.md) | Push-to-deploy via GitHub Actions, a private registry, and ephemeral Tailscale runners. |
-| [Phase 3: Data, Backups, Monitoring & Mail](phase-three.md) | Work in progress: lockdown now, with off-site backups, monitoring and mail to come. |
+| [Phase 3: Data, Backups, Monitoring & Mail](phase-three.md) | Work in progress: lockdown and off-site R2 backups, with monitoring and mail to come. |
 | [Side-Quests](../../side-quests/index.md) | Optional detours, such as deploying a project or running PostgreSQL. |
 
 Phases are meant to be done in order. Side-quests can be done once the phases they build on are in place.

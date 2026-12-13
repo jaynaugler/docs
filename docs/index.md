@@ -67,7 +67,7 @@ Do these in order. Start with Phase 0.
 
     ---
 
-    Sandbox cleanup and outbound Tailscale lockdown, ahead of R2 backups and monitoring.
+    Sandbox cleanup, outbound Tailscale lockdown, and off-site R2 backups, ahead of monitoring and mail.
 
 </div>
 
