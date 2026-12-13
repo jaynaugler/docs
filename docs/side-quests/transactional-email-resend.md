@@ -114,5 +114,6 @@ Send one real email from `mail.jayinspace.com` to an external inbox (such as Gma
 
 ## Related Guides
 
+- [What's Next? (The Backlog)](whats-next.md): includes inbound mail aliases with Cloudflare Email Routing, which replaces the root null SPF/MX set here.
 - [Phase 1: VPS Setup](../self-hosting/vps-setup/phase-one.md): the Cloudflare DNS setup this guide builds on.
 - [Phase 3: Data, Backups & Monitoring](../self-hosting/vps-setup/phase-three.md): the monitoring and alerting stack that mail from your apps sits alongside.

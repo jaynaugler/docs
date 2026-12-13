@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Side-Quest: Transactional Email](side-quests/transactional-email-resend.md){ .md-button .hero__secondary }
+[Latest: Side-Quest: What's Next?](side-quests/whats-next.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -94,5 +94,11 @@ Optional detours, once the phases they build on are in place.
     ---
 
     Resend on a dedicated subdomain, plus null SPF and a root DMARC reject policy so nobody can spoof your domain.
+
+- :lucide-list-todo: **[Side-Quest: What's Next?](side-quests/whats-next.md)**
+
+    ---
+
+    The app-driven backlog: Turnstile, inbound mail aliases, a headless CMS, access gates, Sentry, and analytics.
 
 </div>
