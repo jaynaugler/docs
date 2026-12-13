@@ -489,7 +489,7 @@ body[data-md-color-scheme="default"] .hero__gradient {
 /* 11. HEADER FLY-OUT MENU (cascading "Guides" menu, built by javascripts/header-menu.js) ----------- */
 .cat-menu { display: none; }
 @media screen and (min-width: 60em) {
-  .cat-menu { display: block; margin-inline: 0.5rem 1rem; }
+  .cat-menu { display: flex; align-items: center; gap: 0.25rem; margin-inline: 0.5rem 1rem; }
   .cat-menu__item { position: relative; }
   .cat-menu__trigger {
     display: inline-flex; align-items: center; gap: 0.35rem;

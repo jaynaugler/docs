@@ -98,6 +98,16 @@
 
     item.appendChild(btn);
     item.appendChild(panel);
+
+    // Plain "Home" link beside the menu, taken from the first top-level nav page.
+    var homeSrc = list.querySelector(":scope > .md-nav__item:not(.md-nav__item--nested) > a.md-nav__link");
+    if (homeSrc) {
+      var home = document.createElement("a");
+      home.className = "cat-menu__trigger";
+      home.href = homeSrc.href;
+      home.textContent = "Home";
+      bar.appendChild(home);
+    }
     bar.appendChild(item);
     var title = header.querySelector(".md-header__title");
     if (title && title.nextSibling) header.insertBefore(bar, title.nextSibling);
