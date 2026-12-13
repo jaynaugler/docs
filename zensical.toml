@@ -30,6 +30,12 @@ nav = [
 variant = "modern"
 # Fonts are self-hosted via @font-face in extra.css (no Google Fonts request)
 font = false
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "toc.follow",
+]
 
 # Dark first: the first palette has no `media` query, so it applies to every
 # visitor regardless of OS preference. A toggle's name/icon describe the
