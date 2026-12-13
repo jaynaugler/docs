@@ -13,6 +13,7 @@ nav = [
     { "VPS Setup: Phase 1" = "self-hosting/vps-setup/phase-one.md" },
     { "VPS Setup: Phase 2" = "self-hosting/vps-setup/phase-two.md" },
     { "VPS Setup: Phase 2.5" = "self-hosting/vps-setup/phase-two-five.md" },
+    { "VPS Setup: Phase 3" = "self-hosting/vps-setup/phase-three.md" },
   ] },
   { "Deployment" = [
     { "Overview" = "deployment/index.md" },

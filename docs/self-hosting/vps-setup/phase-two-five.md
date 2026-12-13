@@ -295,3 +295,6 @@ Finally, bump `v1` to `v2` in `index.html`, commit, and push. Confirm `https://t
 
 !!! tip "Deploying a new project?"
     The per-project checklist lives in [Deploy a New Project](../../deployment/deploy-a-new-project.md).
+
+!!! tip "Next up"
+    Continue with [Phase 3: Data, Backups, Monitoring & Mail](phase-three.md).

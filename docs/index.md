@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Deploy a New Project](deployment/deploy-a-new-project.md){ .md-button .hero__secondary }
+[Latest: Phase 3](self-hosting/vps-setup/phase-three.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -64,5 +64,11 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
     ---
 
     The per-project checklist from Dockerfile to a live subdomain with Coolify and GitHub Actions.
+
+- :lucide-database: **[Phase 3: Data, Backups, Monitoring & Mail](self-hosting/vps-setup/phase-three.md)**
+
+    ---
+
+    Clean up the test sandbox and lock down outbound Tailscale, ahead of PostgreSQL, R2 backups, and monitoring.
 
 </div>
