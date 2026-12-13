@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Side-Quest: PostgreSQL](side-quests/postgres-pgadmin.md){ .md-button .hero__secondary }
+[Latest: Side-Quest: Transactional Email](side-quests/transactional-email-resend.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -63,7 +63,7 @@ Do these in order. Start with Phase 0.
 
     Push-to-deploy with GitHub Actions, a container registry, and ephemeral Tailscale runners.
 
-- :lucide-database: **[Phase 3: Data, Backups, Monitoring & Mail](self-hosting/vps-setup/phase-three.md)**
+- :lucide-database: **[Phase 3: Data, Backups & Monitoring](self-hosting/vps-setup/phase-three.md)**
 
     ---
 
@@ -88,5 +88,11 @@ Optional detours, once the phases they build on are in place.
     ---
 
     A shared PostgreSQL 18 on Coolify, a zero-exposed-port SSH tunnel, local pgAdmin 4, and a migration-based workflow.
+
+- :lucide-mail: **[Side-Quest: Transactional Email (Resend)](side-quests/transactional-email-resend.md)**
+
+    ---
+
+    Resend on a dedicated subdomain, plus null SPF and a root DMARC reject policy so nobody can spoof your domain.
 
 </div>

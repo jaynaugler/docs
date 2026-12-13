@@ -297,4 +297,4 @@ Finally, bump `v1` to `v2` in `index.html`, commit, and push. Confirm `https://t
     The per-project checklist lives in [Deploy a New Project](../../side-quests/deploy-a-new-project.md).
 
 !!! tip "Next up"
-    Continue with [Phase 3: Data, Backups, Monitoring & Mail](phase-three.md).
+    Continue with [Phase 3: Data, Backups & Monitoring](phase-three.md).

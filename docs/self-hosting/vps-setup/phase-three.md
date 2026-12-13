@@ -1,11 +1,11 @@
 ---
-title: "Phase 3: Data, Backups, Monitoring & Mail"
-description: "Hardening the VPS for stateful workloads: clean up the pipeline sandbox, lock down outbound Tailscale, then add off-site Cloudflare R2 backups and external monitoring with out-of-band Discord alerts, with Resend mail to follow."
+title: "Phase 3: Data, Backups & Monitoring"
+description: "Hardening the VPS for stateful workloads: clean up the pipeline sandbox, lock down outbound Tailscale, then add off-site Cloudflare R2 backups and external monitoring with out-of-band Discord alerts."
 ---
 
-# Phase 3: Data, Backups, Monitoring & Mail
+# Phase 3: Data, Backups & Monitoring
 
-With the off-box CI/CD pipeline live and automated, Phase 3 hardens the VPS for stateful workloads—adding self-hosted PostgreSQL, off-site Cloudflare R2 backups, external uptime and heartbeat monitoring, and Resend DNS lockdown.
+With the off-box CI/CD pipeline live and automated, Phase 3 hardens the VPS for stateful workloads—adding self-hosted PostgreSQL, off-site Cloudflare R2 backups, and external uptime and heartbeat monitoring.
 
 Before deploying databases or alerting, complete the two prerequisites below to clear out test artifacts and enforce one-way network isolation on the tailnet. Numbering continues through the rest of the phase: off-site backups are steps **3 through 6**, and external monitoring is steps **7 through 10**.
 
@@ -350,4 +350,6 @@ Wire Coolify's built-in notifications into `#ops-alerts` for active failure diag
 
 ## What's Next
 
-Off-site backups and external monitoring are in place. Still to come in this phase: Resend mail and DNS lockdown.
+Phase 3 is complete: off-site backups and external monitoring are in place.
+
+When an app needs to send email (contact forms, password resets, magic links), follow the [Transactional Email (Resend) & DNS Lockdown](../../side-quests/transactional-email-resend.md) side-quest.

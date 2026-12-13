@@ -300,4 +300,4 @@ If a migration fails, `&&` aborts before the web server starts, the container's 
 
 - [Deploy a New Project](deploy-a-new-project.md): the per-project checklist this guide plugs into.
 - [Phase 2.5: Zero-Exposure CI/CD](../self-hosting/vps-setup/phase-two-five.md): why CI runners can only reach Coolify's API port.
-- [Phase 3: Data, Backups, Monitoring & Mail](../self-hosting/vps-setup/phase-three.md): off-site R2 backups for `postgres-primary` and Coolify.
+- [Phase 3: Data, Backups & Monitoring](../self-hosting/vps-setup/phase-three.md): off-site R2 backups for `postgres-primary` and Coolify.

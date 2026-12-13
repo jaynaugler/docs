@@ -21,6 +21,7 @@ nav = [
     { "Overview" = "side-quests/index.md" },
     { "Deploy a New Project" = "side-quests/deploy-a-new-project.md" },
     { "Self-Hosted PostgreSQL & pgAdmin" = "side-quests/postgres-pgadmin.md" },
+    { "Transactional Email (Resend)" = "side-quests/transactional-email-resend.md" },
   ] },
 ]
 
