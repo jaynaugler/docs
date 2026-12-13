@@ -99,6 +99,6 @@ Optional detours, once the phases they build on are in place.
 
     ---
 
-    The app-driven backlog: Turnstile, inbound mail aliases, a headless CMS, access gates, Sentry, and analytics.
+    The app-driven backlog: Turnstile, inbound mail aliases, a headless CMS, access gates, Sentry, analytics, and SHA-tagged deploys.
 
 </div>

@@ -1,6 +1,6 @@
 ---
 title: "Side-Quest: What's Next? (The Side-Quest Backlog)"
-description: "The app-driven backlog after the core infrastructure is done: bot protection, inbound mail aliases, a headless blog CMS, staging access gates, error tracking, and web analytics."
+description: "The app-driven backlog after the core infrastructure is done: bot protection, inbound mail aliases, a headless blog CMS, staging access gates, error tracking, web analytics, and immutable SHA-tagged deploys."
 ---
 
 # What's Next? (The Side-Quest Backlog)
@@ -24,6 +24,7 @@ I'm taking a break from sysadmin work to actually build things. Everything below
 | **Staging Access Gates** | Cloudflare Zero Trust / Access | Before deploying a half-baked staging URL or client demo you don't want indexed |
 | **Error Tracking** | Sentry (Free Tier) | Once real users are hitting live apps and reproducing bugs locally stops being enough |
 | **Web Analytics** | Cloudflare Web Analytics / PostHog / Umami | When you want proof that someone other than UptimeRobot visits your sites |
+| **Immutable SHA Deploys** | GitHub Actions + Coolify API | Before a production app has real users and instant, deterministic rollbacks matter |
 
 ---
 
@@ -68,6 +69,12 @@ I'm taking a break from sysadmin work to actually build things. Everything below
     * **PostHog:** Product/event analytics with strict free-tier billing caps enabled.
     * **Self-Hosted Umami:** Full data ownership on the VPS + shared Postgres if an app warrants it.
 * **Trigger:** Actually caring about traffic numbers.
+
+### 7. Immutable SHA-Tagged Deploys (GitHub Actions → GitLab Registry → Coolify)
+
+* **Why:** Pulling `:latest` works fine while prototyping, but it's a mutable pointer. If a deploy breaks production, rolling back means rebuilding or guessing which image used to be `:latest`. Pinning to the Git commit SHA guarantees the exact container running in Coolify maps 1:1 to a commit in GitHub.
+* **The Plan:** Update the reusable GitHub Actions workflow to tag and push each build with the commit SHA (e.g., `sha-<short-sha>`). Then call Coolify's API (`PATCH /api/v1/applications/{uuid}`) to update `docker_registry_image_tag` right before triggering the deploy hook. Finally, enable a GitLab Container Registry cleanup policy so old SHA images auto-prune instead of piling up forever.
+* **Trigger:** First production app where clean one-click rollbacks and an audit trail actually matter.
 
 ---
 
