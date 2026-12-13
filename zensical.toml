@@ -3,13 +3,13 @@ site_name = "Docs"
 site_description = "A collection of markdown files to help myself and others."
 repo_url = "https://github.com/jaynaugler/docs"
 docs_dir = "docs"
-extra_css = ["stylesheets/extra.css?v=7"]
-extra_javascript = ["javascripts/header-menu.js?v=1"]
+extra_css = ["stylesheets/extra.css?v=8"]
+extra_javascript = ["javascripts/header-menu.js?v=2"]
 site_dir = "site"
 
 nav = [
   { "Home" = "index.md" },
-  { "Self-Hosting" = [
+  { "Self-Hosting Journey" = [
     { "Overview" = "self-hosting/index.md" },
     { "VPS Setup: Phase 0" = "self-hosting/vps-setup/phase-zero.md" },
     { "VPS Setup: Phase 1" = "self-hosting/vps-setup/phase-one.md" },

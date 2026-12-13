@@ -1,6 +1,6 @@
-/* Header fly-out menu: built from the site's own navigation, so it never
-   drifts from zensical.toml. Sections with children become hover/focus/click
-   dropdowns; top-level pages (e.g. Home) become plain links. */
+/* Header fly-out menu: a single "Guides" dropdown built from the site's own
+   navigation, so it never drifts from zensical.toml. Each nested nav section
+   becomes a headed group of links inside the panel. */
 (function () {
   function build() {
     var header = document.querySelector(".md-header__inner");
@@ -9,76 +9,72 @@
 
     var bar = document.createElement("nav");
     bar.className = "cat-menu";
-    bar.setAttribute("aria-label", "Sections");
-    var ul = document.createElement("ul");
-    ul.className = "cat-menu__list";
+    bar.setAttribute("aria-label", "Guides");
+    var item = document.createElement("div");
+    item.className = "cat-menu__item";
 
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-menu__trigger";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-haspopup", "true");
+    btn.textContent = "Guides";
+
+    var panel = document.createElement("div");
+    panel.className = "cat-menu__panel";
+
+    // One group per nested section in the nav; top-level pages (Home) are skipped.
     Array.prototype.forEach.call(list.children, function (li) {
-      var item = document.createElement("li");
-      item.className = "cat-menu__item";
       var sub = li.querySelector(":scope > nav .md-nav__list");
+      var label = li.querySelector(":scope > label");
+      if (!sub || !label) return;
 
-      if (sub) {
-        var label = li.querySelector(":scope > label, :scope > a");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cat-menu__trigger";
-        btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-haspopup", "true");
-        btn.textContent = label ? label.textContent.trim() : "Menu";
+      var group = document.createElement("div");
+      group.className = "cat-menu__group";
+      var heading = document.createElement("p");
+      heading.className = "cat-menu__heading";
+      heading.textContent = label.textContent.trim();
+      var links = document.createElement("ul");
+      links.className = "cat-menu__links";
 
-        var panel = document.createElement("ul");
-        panel.className = "cat-menu__panel";
-        Array.prototype.forEach.call(sub.querySelectorAll("a.md-nav__link"), function (a) {
-          var row = document.createElement("li");
-          var link = document.createElement("a");
-          link.href = a.href;
-          link.textContent = a.textContent.trim();
-          if (a.classList.contains("md-nav__link--active")) {
-            link.setAttribute("aria-current", "page");
-          }
-          row.appendChild(link);
-          panel.appendChild(row);
-        });
+      Array.prototype.forEach.call(sub.querySelectorAll("a.md-nav__link"), function (a) {
+        var row = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = a.href;
+        link.textContent = a.textContent.trim();
+        if (a.classList.contains("md-nav__link--active")) {
+          link.setAttribute("aria-current", "page");
+        }
+        row.appendChild(link);
+        links.appendChild(row);
+      });
 
-        btn.addEventListener("click", function () {
-          var open = item.classList.toggle("is-open");
-          btn.setAttribute("aria-expanded", String(open));
-        });
-        item.addEventListener("mouseenter", function () { btn.setAttribute("aria-expanded", "true"); });
-        item.addEventListener("mouseleave", function () {
-          item.classList.remove("is-open");
-          btn.setAttribute("aria-expanded", "false");
-        });
-        item.addEventListener("focusout", function (e) {
-          if (!item.contains(e.relatedTarget)) {
-            item.classList.remove("is-open");
-            btn.setAttribute("aria-expanded", "false");
-          }
-        });
-        item.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") {
-            item.classList.remove("is-open");
-            btn.setAttribute("aria-expanded", "false");
-            btn.focus();
-          }
-        });
+      group.appendChild(heading);
+      group.appendChild(links);
+      panel.appendChild(group);
+    });
+    if (!panel.children.length) return;
 
-        item.appendChild(btn);
-        item.appendChild(panel);
-      } else {
-        var a = li.querySelector(":scope > a");
-        if (!a) return;
-        var link2 = document.createElement("a");
-        link2.className = "cat-menu__trigger";
-        link2.href = a.href;
-        link2.textContent = a.textContent.trim();
-        item.appendChild(link2);
-      }
-      ul.appendChild(item);
+    function close() {
+      item.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    btn.addEventListener("click", function () {
+      var open = item.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    item.addEventListener("mouseenter", function () { btn.setAttribute("aria-expanded", "true"); });
+    item.addEventListener("mouseleave", close);
+    item.addEventListener("focusout", function (e) {
+      if (!item.contains(e.relatedTarget)) close();
+    });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); btn.focus(); }
     });
 
-    bar.appendChild(ul);
+    item.appendChild(btn);
+    item.appendChild(panel);
+    bar.appendChild(item);
     var title = header.querySelector(".md-header__title");
     if (title && title.nextSibling) header.insertBefore(bar, title.nextSibling);
     else header.appendChild(bar);

@@ -486,11 +486,10 @@ body[data-md-color-scheme="default"] .hero__gradient {
   }
 }
 
-/* 11. HEADER FLY-OUT MENU (built by javascripts/header-menu.js) ----------- */
+/* 11. HEADER FLY-OUT MENU (single "Guides" dropdown, built by javascripts/header-menu.js) ----------- */
 .cat-menu { display: none; }
 @media screen and (min-width: 60em) {
   .cat-menu { display: block; margin-inline: 0.5rem 1rem; }
-  .cat-menu__list { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
   .cat-menu__item { position: relative; }
   .cat-menu__trigger {
     display: inline-flex; align-items: center; gap: 0.35rem;
@@ -512,7 +511,7 @@ body[data-md-color-scheme="default"] .hero__gradient {
   }
   .cat-menu__panel {
     display: none; position: absolute; top: 100%; left: 0; z-index: 10;
-    min-width: 17rem; margin: 0; padding: 0.4rem; list-style: none;
+    min-width: 19rem; margin: 0; padding: 0.5rem;
     background-color: var(--md-default-bg-color);
     border: 1px solid var(--cat-hairline-strong); border-radius: 0.75rem;
     box-shadow: 0 16px 40px -16px var(--cat-glow);
@@ -522,6 +521,13 @@ body[data-md-color-scheme="default"] .hero__gradient {
   .cat-menu__item:hover > .cat-menu__panel,
   .cat-menu__item:focus-within > .cat-menu__panel,
   .cat-menu__item.is-open > .cat-menu__panel { display: block; }
+  .cat-menu__group + .cat-menu__group { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--cat-hairline); }
+  .cat-menu__heading {
+    margin: 0; padding: 0.4rem 0.75rem 0.25rem;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-primary-fg-color);
+  }
+  .cat-menu__links { margin: 0; padding: 0; list-style: none; }
   .cat-menu__panel a {
     display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
     color: var(--md-default-fg-color); font-size: 0.8rem; text-decoration: none;
