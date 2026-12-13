@@ -33,6 +33,7 @@ variant = "modern"
 # Fonts are self-hosted via @font-face in extra.css (no Google Fonts request)
 font = false
 favicon = "assets/favicon.svg"
+custom_dir = "overrides"
 features = [
   "content.action.edit",
   "content.code.copy",

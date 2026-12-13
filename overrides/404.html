@@ -1,0 +1,10 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>404 - Not found</h1>
+  <p>That page doesn't exist. It may have moved, or the link may be mistyped.</p>
+  <ul>
+    <li>Use the <strong>search box</strong> at the top of the page to find what you were after.</li>
+    <li>Or head back to the <a href="{{ config.site_url | default('/', true) }}">home page</a>, the <a href="{{ config.site_url }}self-hosting/">Self-Hosting Journey</a>, or the <a href="{{ config.site_url }}side-quests/">Side-Quests</a>.</li>
+  </ul>
+{% endblock %}
