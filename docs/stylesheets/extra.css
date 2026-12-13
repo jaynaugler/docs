@@ -486,7 +486,7 @@ body[data-md-color-scheme="default"] .hero__gradient {
   }
 }
 
-/* 11. HEADER FLY-OUT MENU (single "Guides" dropdown, built by javascripts/header-menu.js) ----------- */
+/* 11. HEADER FLY-OUT MENU (cascading "Guides" menu, built by javascripts/header-menu.js) ----------- */
 .cat-menu { display: none; }
 @media screen and (min-width: 60em) {
   .cat-menu { display: block; margin-inline: 0.5rem 1rem; }
@@ -511,7 +511,7 @@ body[data-md-color-scheme="default"] .hero__gradient {
   }
   .cat-menu__panel {
     display: none; position: absolute; top: 100%; left: 0; z-index: 10;
-    min-width: 19rem; margin: 0; padding: 0.5rem;
+    min-width: 15rem; margin: 0; padding: 0.5rem;
     background-color: var(--md-default-bg-color);
     border: 1px solid var(--cat-hairline-strong); border-radius: 0.75rem;
     box-shadow: 0 16px 40px -16px var(--cat-glow);
@@ -521,13 +521,35 @@ body[data-md-color-scheme="default"] .hero__gradient {
   .cat-menu__item:hover > .cat-menu__panel,
   .cat-menu__item:focus-within > .cat-menu__panel,
   .cat-menu__item.is-open > .cat-menu__panel { display: block; }
-  .cat-menu__group + .cat-menu__group { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--cat-hairline); }
+  .cat-menu__group { position: relative; }
   .cat-menu__heading {
-    margin: 0; padding: 0.4rem 0.75rem 0.25rem;
-    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--md-primary-fg-color);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    width: 100%; padding: 0.5rem 0.75rem; border: 0; border-radius: 0.5rem;
+    background: none; color: var(--md-default-fg-color);
+    font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer;
   }
-  .cat-menu__links { margin: 0; padding: 0; list-style: none; }
+  .cat-menu__heading::after {
+    content: ""; width: 0.4rem; height: 0.4rem;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+  }
+  .cat-menu__group:hover > .cat-menu__heading,
+  .cat-menu__group.is-open > .cat-menu__heading,
+  .cat-menu__heading:focus-visible { background-color: var(--cat-tint); color: var(--md-accent-fg-color); }
+  .cat-menu__group.has-current > .cat-menu__heading { box-shadow: inset 3px 0 0 0 var(--md-primary-fg-color); }
+  /* Second-level panel, to the right of the first */
+  .cat-menu__sub {
+    display: none; position: absolute; top: -0.5rem; left: 100%; z-index: 11;
+    min-width: 19rem; margin: 0 0 0 0.5rem; padding: 0.5rem; list-style: none;
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--cat-hairline-strong); border-radius: 0.75rem;
+    box-shadow: 0 16px 40px -16px var(--cat-glow);
+  }
+  /* Bridge across the gap so the pointer can travel between panels */
+  .cat-menu__sub::before { content: ""; position: absolute; top: 0; bottom: 0; left: -0.6rem; width: 0.6rem; }
+  .cat-menu__group:hover > .cat-menu__sub,
+  .cat-menu__group:focus-within > .cat-menu__sub,
+  .cat-menu__group.is-open > .cat-menu__sub { display: block; }
   .cat-menu__panel a {
     display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
     color: var(--md-default-fg-color); font-size: 0.8rem; text-decoration: none;

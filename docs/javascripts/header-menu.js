@@ -1,4 +1,4 @@
-/* Header fly-out menu: a single "Guides" dropdown built from the site's own
+/* Header fly-out menu: a cascading "Guides" menu built from the site's own
    navigation, so it never drifts from zensical.toml. Each nested nav section
    becomes a headed group of links inside the panel. */
 (function () {
@@ -31,11 +31,14 @@
 
       var group = document.createElement("div");
       group.className = "cat-menu__group";
-      var heading = document.createElement("p");
+      var heading = document.createElement("button");
+      heading.type = "button";
       heading.className = "cat-menu__heading";
+      heading.setAttribute("aria-haspopup", "true");
+      heading.setAttribute("aria-expanded", "false");
       heading.textContent = label.textContent.trim();
       var links = document.createElement("ul");
-      links.className = "cat-menu__links";
+      links.className = "cat-menu__sub";
 
       Array.prototype.forEach.call(sub.querySelectorAll("a.md-nav__link"), function (a) {
         var row = document.createElement("li");
@@ -44,10 +47,28 @@
         link.textContent = a.textContent.trim();
         if (a.classList.contains("md-nav__link--active")) {
           link.setAttribute("aria-current", "page");
+          group.classList.add("has-current");
         }
         row.appendChild(link);
         links.appendChild(row);
       });
+
+      function closeGroup() {
+        group.classList.remove("is-open");
+        heading.setAttribute("aria-expanded", "false");
+      }
+      function openGroup() {
+        Array.prototype.forEach.call(panel.querySelectorAll(".cat-menu__group.is-open"), function (g) {
+          if (g !== group) g.classList.remove("is-open");
+        });
+        group.classList.add("is-open");
+        heading.setAttribute("aria-expanded", "true");
+      }
+      heading.addEventListener("click", function () {
+        if (group.classList.contains("is-open")) closeGroup(); else openGroup();
+      });
+      group.addEventListener("mouseenter", openGroup);
+      group.addEventListener("mouseleave", closeGroup);
 
       group.appendChild(heading);
       group.appendChild(links);
@@ -57,6 +78,9 @@
 
     function close() {
       item.classList.remove("is-open");
+      Array.prototype.forEach.call(panel.querySelectorAll(".is-open"), function (g) {
+        g.classList.remove("is-open");
+      });
       btn.setAttribute("aria-expanded", "false");
     }
     btn.addEventListener("click", function () {
