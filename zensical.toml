@@ -1,10 +1,12 @@
 [project]
 site_name = "Docs"
 site_description = "A collection of markdown files to help myself and others."
+site_url = "https://docs.jayinspace.com"
 repo_url = "https://github.com/jaynaugler/docs"
+edit_uri = "edit/main/docs/"
 docs_dir = "docs"
-extra_css = ["stylesheets/extra.css?v=10"]
-extra_javascript = ["javascripts/header-menu.js?v=5"]
+extra_css = ["stylesheets/extra.css?v=11"]
+extra_javascript = ["javascripts/header-menu.js?v=5", "javascripts/edit-hint.js?v=1"]
 site_dir = "site"
 
 nav = [
@@ -31,6 +33,7 @@ variant = "modern"
 # Fonts are self-hosted via @font-face in extra.css (no Google Fonts request)
 font = false
 features = [
+  "content.action.edit",
   "content.code.copy",
   "navigation.footer",
   "navigation.top",

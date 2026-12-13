@@ -561,3 +561,47 @@ body[data-md-color-scheme="default"] .hero__gradient {
     box-shadow: inset 3px 0 0 0 var(--md-primary-fg-color);
   }
 }
+
+/* 13. EDIT-THIS-PAGE HINT -------------------------------------------------
+   Tooltip for the pencil button, text supplied by javascripts/edit-hint.js. */
+.md-content__button[data-hint] {
+  position: relative;
+}
+
+.md-content__button[data-hint]::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: 15rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--cat-hairline-strong);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color--lighter);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.md-content__button[data-hint]:hover::after,
+.md-content__button[data-hint]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-content__button[data-hint]::after {
+    transition: none;
+  }
+}
