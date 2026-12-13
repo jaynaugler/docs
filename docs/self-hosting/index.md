@@ -8,4 +8,4 @@ Guides for running your own infrastructure.
 - [Phase 1: Self-Hosting on an OVHcloud VPS](vps-setup/phase-one.md) — the hardened Coolify + Tailscale + Cloudflare playbook.
 - [Phase 2: Coolify Day-2 Configuration & Polish](vps-setup/phase-two.md) — verify the proxy pipeline, auto-patching, Discord alerts, Docker cleanup, and backups.
 - [Phase 2.5: Zero-Exposure CI/CD Pipeline](vps-setup/phase-two-five.md) — GitHub Actions, a GitLab registry, ephemeral Tailscale runners, and Coolify image deploys.
-- [Phase 3: Data, Backups, Monitoring & Mail](vps-setup/phase-three.md) — sandbox teardown, one-way Tailscale lockdown, and off-site R2 backups, with monitoring and Resend to come.
+- [Phase 3: Data, Backups, Monitoring & Mail](vps-setup/phase-three.md) — sandbox teardown, one-way Tailscale lockdown, off-site R2 backups, and external monitoring with Discord alerts, with Resend mail to come.

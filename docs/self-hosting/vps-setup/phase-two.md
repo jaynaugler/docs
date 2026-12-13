@@ -34,7 +34,7 @@ By default, Coolify names the host it runs on `localhost`. Renaming it makes Dis
 
 1. Open **Servers → localhost → General**.
 2. Change the **Name** from `localhost` to something descriptive (e.g., `ovh-vps`, `prod-01`, or whatever you like—this is purely informational).
-3. Set **Server timezone** to your local timezone (e.g., `America/Halifax`, `America/Toronto`) so nightly cleanups, patches, and backups run when you expect them to.
+3. Set **Server timezone** to **`UTC`** so nightly cleanups, patches, and backups all run on one clock. A local timezone makes Daylight Saving Time skip or repeat 2:00 AM jobs, which breaks the missed-backup checks added in [Phase 3](phase-three.md#7-create-the-out-of-band-discord-alert-channel). Just remember scheduled times are UTC (2:00 AM UTC is late evening in Atlantic time).
 4. Click **Save**.
 
 !!! tip "Keep the Dashboard Private"

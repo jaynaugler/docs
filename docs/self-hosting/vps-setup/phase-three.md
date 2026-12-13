@@ -1,13 +1,13 @@
 ---
 title: "Phase 3: Data, Backups, Monitoring & Mail"
-description: "Hardening the VPS for stateful workloads: clean up the pipeline sandbox, lock down outbound Tailscale, then add off-site Cloudflare R2 backups, with uptime monitoring and Resend mail to follow."
+description: "Hardening the VPS for stateful workloads: clean up the pipeline sandbox, lock down outbound Tailscale, then add off-site Cloudflare R2 backups and external monitoring with out-of-band Discord alerts, with Resend mail to follow."
 ---
 
 # Phase 3: Data, Backups, Monitoring & Mail
 
 With the off-box CI/CD pipeline live and automated, Phase 3 hardens the VPS for stateful workloads—adding self-hosted PostgreSQL, off-site Cloudflare R2 backups, external uptime and heartbeat monitoring, and Resend DNS lockdown.
 
-Before deploying databases or alerting, complete the two prerequisites below to clear out test artifacts and enforce one-way network isolation on the tailnet. Numbering continues through the rest of the phase, so the off-site backup steps that follow are **3 through 6**.
+Before deploying databases or alerting, complete the two prerequisites below to clear out test artifacts and enforce one-way network isolation on the tailnet. Numbering continues through the rest of the phase: off-site backups are steps **3 through 6**, and external monitoring is steps **7 through 10**.
 
 ---
 
@@ -164,8 +164,8 @@ Coolify evaluates all three retention settings independently (`0` = unlimited) a
 
 | Backup Target | Cron Schedule | Missing Backup Alert | Local (Keep / Max GB) | S3 R2 (Keep / Max GB) | Days to Keep |
 |---|---|---|---|---|---|
-| **Coolify Instance** | `0 2 * * *` *(2:00 AM daily)* | `3` | `3` / `2 GB` | `14` / `6 GB` | `0` |
-| **PostgreSQL 18** | `0 3 * * *` *(3:00 AM daily)* | `3` | `3` / `2 GB` | `14` / `3 GB` | `0` |
+| **Coolify Instance** | `0 2 * * *` *(2:00 AM UTC daily)* | `3` | `3` / `2 GB` | `14` / `6 GB` | `0` |
+| **PostgreSQL 18** | `0 3 * * *` *(3:00 AM UTC daily)* | `3` | `3` / `2 GB` | `14` / `3 GB` | `0` |
 | **Total S3 Ceiling** | Staggered by 1 hour | — | — | **9 GB max** *(under 10 GB free tier)* | — |
 
 !!! tip "Zero Surprise R2 Bills"
@@ -175,7 +175,7 @@ Coolify evaluates all three retention settings independently (`0` = unlimited) a
 
 1. Open **Settings → Backup**.
 2. Enable **Backup Enabled** and **Save to S3**, and select **Cloudflare R2**.
-3. Set the schedule to `0 2 * * *` (daily at 2:00 AM).
+3. Set the schedule to `0 2 * * *` (daily at 2:00 AM UTC, assuming the server timezone is UTC as set in [Phase 2](phase-two.md#2-rename-your-server-set-the-timezone)).
 4. Set **Missing backup alert after** to `3`.
 5. Configure retention:
     - **Backups to keep:** `3` (Local) / `14` (S3)
@@ -188,7 +188,7 @@ Coolify evaluates all three retention settings independently (`0` = unlimited) a
 1. Open your `infrastructure` project → `postgres-primary` → **Backups** → **+ Add**.
 2. Toggle **Backup All Databases** ON so future app databases created inside `postgres-primary` are captured automatically.
 3. Toggle **Save to S3** ON and select **Cloudflare R2**.
-4. Set the schedule to `0 3 * * *` (daily at 3:00 AM, staggered one hour after Coolify's own dump).
+4. Set the schedule to `0 3 * * *` (daily at 3:00 AM UTC, staggered one hour after Coolify's own dump).
 5. Set **Missing backup alert after** to `3`.
 6. Configure retention:
     - **Backups to keep:** `3` (Local) / `14` (S3)
@@ -213,6 +213,141 @@ Confirm the output includes `APP_KEY=base64:...` and verify it is saved off-box.
 
 ---
 
+## External Monitoring & Out-of-Band Alerts
+
+This part configures three lightweight, zero-VPS-RAM monitoring layers—**UptimeRobot**, **Healthchecks.io**, and **Coolify Notifications**—all routed to a single private Discord channel (`#ops-alerts`) so you get notified on your phone even if the entire VPS goes dark.
+
+### Before You Start
+
+!!! warning "Deploy a Public Endpoint First"
+    You cannot complete the UptimeRobot section (step 8) until you have **at least one live, publicly accessible app or site deployed on your VPS** returning an HTTP `200` (for example, `https://docs.jayinspace.com` or `https://jayinspace.com`). Pointing UptimeRobot at an undeployed domain will immediately trigger false downtime alerts.
+
+The backup check in step 9 also assumes the R2 backups from steps 3 through 6 are already running, since it verifies that their dump files exist.
+
+### How the Three Layers Work Together
+
+| Layer | Direction | What It Catches | Alert Transport |
+|---|---|---|---|
+| **UptimeRobot** | External → VPS *(polls every 5 min)* | Public site down, TLS/Cloudflare breakage, reverse proxy crash | `#ops-alerts` (Discord) |
+| **Healthchecks.io** | VPS → External *(dead-man's switch)* | Entire VPS frozen/dead, Docker or Postgres down, missed daily backup cron | `#ops-alerts` (Discord) |
+| **Coolify Notifications** | VPS → External *(active events)* | Failed deploys, R2 backup upload failures, disk usage spikes, Docker cleanup failures, patching alerts | `#ops-alerts` (Discord) |
+
+---
+
+### 7. Create the Out-of-Band Discord Alert Channel
+
+Set up the alert destination first so every tool below can paste the same webhook immediately.
+
+!!! note "You May Already Have a Channel"
+    [Phase 2, section 4](phase-two.md#4-set-up-discord-notifications) already created a private channel (`#ovh-notifications`) and a Coolify webhook. You can keep using that channel and webhook everywhere in this part, or rename it to `#ops-alerts`. Either way, use **one** channel for all three layers. Step 10 then adjusts the notification events you enabled in Phase 2.
+
+1. Open a private Discord server (or create one for ops/homelab alerts) and add a text channel named `#ops-alerts`.
+2. Open **Edit Channel → Integrations → Webhooks → New Webhook**.
+3. Name it `VPS Alerts`, click **Copy Webhook URL**, and store it in your password manager.
+4. Set `#ops-alerts` notification settings to **All Messages** so alerts trigger mobile push notifications.
+
+---
+
+### 8. External Uptime Monitoring (UptimeRobot)
+
+UptimeRobot checks your live public URLs from outside the OVH network every 5 minutes.
+
+!!! note "Stay on the Free Tier"
+    UptimeRobot aggressively pushes paid upgrades during signup and onboarding. You do **not** need a paid plan—HTTP monitoring (up to 50 monitors) and the native **Discord** integration are both included on the Free tier.
+
+1. Sign up for the **Free** plan, enter one live public URL on your domain (e.g., `https://docs.jayinspace.com`), log in, and **skip the onboarding prompts**.
+2. Click **Edit** in the top-right corner, then open **Integrations & Team → Connect Integrations**.
+3. Search for **Discord**, click to add it, paste your `#ops-alerts` Webhook URL in the pop-up, and attach your site monitor to the integration.
+4. Return to **Edit → Monitor Details** and **uncheck your email address** (enabled by default) so alerts only fire to Discord.
+5. Verify delivery: open **Monitoring** → select your site → click **Test Notification** and confirm the message lands in `#ops-alerts`.
+
+---
+
+### 9. Heartbeat & Backup Dead-Man's Switch (Healthchecks.io)
+
+[Healthchecks.io](https://healthchecks.io/) works in the opposite direction from UptimeRobot: instead of an outside service probing your site, Healthchecks.io gives you unique ping URLs that your VPS must check in with on a schedule. If the VPS freezes or a backup silently stops running, the missed ping triggers an alert.
+
+#### 9A. Configure Discord & Clean Up Defaults
+
+1. Create a free account (20 checks included).
+2. Open **Integrations → Discord**, paste your `#ops-alerts` Webhook URL, and save.
+3. Delete the default example ping check/URL that Healthchecks.io creates on signup.
+4. For every check you create below, click **Edit** on its notifications/integrations column and click your **email address** to turn off email alerts (leaving Discord as the sole notification channel).
+
+#### 9B. Create Two Checks (Locked to UTC)
+
+!!! tip "Keep All Clocks on UTC"
+    Leave the VPS OS, Coolify (**Servers → General → Server Timezone**), and Healthchecks.io on **UTC**. Switching a server to local time (`America/Halifax`) causes Daylight Saving Time spring-forward to skip 2:00 AM crons completely and fire false missed-backup alerts.
+
+1. **VPS + Postgres Liveness (`ovh-vps-heartbeat`):**
+    - **Schedule (Simple):** Period `15 minutes`, Grace Time `10 minutes`
+    - Copy its `https://hc-ping.com/<VPS_CHECK_UUID>` URL.
+2. **Daily Backup Verification (`ovh-vps-daily-backups`):**
+    - **Schedule (Cron):** `30 3 * * *` *(Timezone: `UTC`)*, Grace Time `1 hour`
+    - *(Runs 30 minutes after the 3:00 AM UTC PostgreSQL backup and 90 minutes after the 2:00 AM UTC Coolify backup.)*
+    - Copy its `https://hc-ping.com/<BACKUP_CHECK_UUID>` URL.
+
+#### 9C. Add VPS Cron Pings
+
+Open root's crontab on the VPS:
+
+```bash
+ssh -t ovh-vps "sudo crontab -e"
+```
+
+Add `PATH` and both cron jobs at the bottom, replacing `<POSTGRES_UUID>`, the `<UUID>` in your PostgreSQL backup path, and both Healthchecks.io UUIDs:
+
+```cron
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+*/15 * * * * docker ps --filter status=running --format '{{.Names}}' | grep -q <POSTGRES_UUID> && curl -fsS -m 10 --retry 3 https://hc-ping.com/<VPS_CHECK_UUID> > /dev/null
+30 3 * * * find /data/coolify/backups/coolify/coolify-db-hostdockerinternal -maxdepth 1 -type f -name 'pg-dump-coolify-*.dmp' -size +0c -mmin -180 | grep -q . && find /data/coolify/backups/databases/root-team-0/postgres-primary-<UUID> -maxdepth 1 -type f -name 'pg-dump-all-*.gz' -size +0c -mmin -180 | grep -q . && curl -fsS -m 10 --retry 3 https://hc-ping.com/<BACKUP_CHECK_UUID> > /dev/null
+```
+
+Save and confirm installation with `ssh ovh-vps "sudo crontab -l"`.
+
+- `-size +0c` ensures empty/corrupted `0`-byte dumps do not count as valid backups.
+- `-mmin -180` checks a 3-hour lookback window so both the 2:00 AM Coolify dump and 3:00 AM Postgres dump qualify without matching yesterday's files.
+- Outbound HTTPS uses the VPS's normal public network interface, so Tailscale's `tag:vps` outbound lockdown does not block `hc-ping.com`.
+
+#### 9D. Test State Flip & Recovery
+
+Verify the dead-man's switch end-to-end using Healthchecks.io's `/fail` endpoint from your local machine:
+
+```bash
+# Force a DOWN alert in Discord
+curl -fsS -m 10 https://hc-ping.com/<VPS_CHECK_UUID>/fail && echo "Fail sent"
+
+# Restore UP state and trigger recovery alert
+curl -fsS -m 10 https://hc-ping.com/<VPS_CHECK_UUID> && echo "Recovery sent"
+```
+
+Confirm both the **DOWN** and **UP** alerts arrive in `#ops-alerts` and the check returns to green on the Healthchecks.io dashboard.
+
+---
+
+### 10. Coolify Failure & Maintenance Alerts
+
+Wire Coolify's built-in notifications into `#ops-alerts` for active failure diagnostics without noisy success spam. If you already enabled Discord in [Phase 2](phase-two.md#4-set-up-discord-notifications), you are adjusting that setup rather than starting over.
+
+1. In Coolify, open **Notifications → Discord**.
+2. Toggle **Discord Enabled** ON and paste your `#ops-alerts` **Webhook URL**.
+3. Enable actionable alerts only:
+    - **Deployment Failure** *(leave Deployment Success OFF)*
+    - **Backup Failure** *(leave Backup Success OFF)*
+    - **Scheduled Task Failure**
+    - **Server Unreachable** & **Server Reachable**
+    - **Server Disk Usage**
+    - **Docker Cleanup Failure**
+    - **Server Patching** alerts
+    - *(Leave **Container Status Changes** OFF so normal zero-downtime deploy swaps do not spam Discord. If you turned it on in Phase 2, turn it off now.)*
+4. Click **Save**, then click **Send Test Notification** and verify it hits `#ops-alerts`.
+
+!!! tip "Testing Mobile Push Notifications"
+    Discord suppresses phone push notifications whenever the desktop or web client is active and focused. Close or minimize Discord on your desktop and lock your phone screen before sending a test alert to confirm real out-of-band mobile delivery.
+
+---
+
 ## What's Next
 
-Off-site backups are in place. Still to come in this phase: external uptime and heartbeat monitoring, and Resend mail.
+Off-site backups and external monitoring are in place. Still to come in this phase: Resend mail and DNS lockdown.
