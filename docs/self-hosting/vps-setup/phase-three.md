@@ -106,3 +106,9 @@ Click **Save**.
 
 !!! warning "Use Standard `ping`, Not `tailscale ping`"
     `tailscale ping` operates at the WireGuard/control diagnostic layer and bypasses ACL packet filters. Always verify outbound blocks with standard `ping` or a TCP check (`nc -zv`).
+
+---
+
+## What's Next
+
+PostgreSQL is covered in its own guide: [Side-Quest: Self-Hosted PostgreSQL & Local pgAdmin 4](../../side-quests/postgres-pgadmin.md). **Off-site backups to Cloudflare R2 are next**, and a database should not hold real data until they are in place.

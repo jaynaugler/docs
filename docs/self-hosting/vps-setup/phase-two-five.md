@@ -294,7 +294,7 @@ Finally, bump `v1` to `v2` in `index.html`, commit, and push. Confirm `https://t
 | **Harmless `sudo -E` warning in Actions** | GitHub Ubuntu runners print `'-E' is ignored` during Tailscale setup. | Safe to ignore as long as the step exits green. |
 
 !!! tip "Deploying a new project?"
-    The per-project checklist lives in [Deploy a New Project](../../deployment/deploy-a-new-project.md).
+    The per-project checklist lives in [Deploy a New Project](../../side-quests/deploy-a-new-project.md).
 
 !!! tip "Next up"
     Continue with [Phase 3: Data, Backups, Monitoring & Mail](phase-three.md).

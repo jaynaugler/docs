@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Phase 3](self-hosting/vps-setup/phase-three.md){ .md-button .hero__secondary }
+[Latest: Side-Quest: PostgreSQL](side-quests/postgres-pgadmin.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -59,7 +59,7 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 
     Push-to-deploy with GitHub Actions, a container registry, and ephemeral Tailscale runners.
 
-- :lucide-package-check: **[Deploy a New Project](deployment/deploy-a-new-project.md)**
+- :lucide-package-check: **[Side-Quest: Deploy a New Project](side-quests/deploy-a-new-project.md)**
 
     ---
 
@@ -70,5 +70,11 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
     ---
 
     Clean up the test sandbox and lock down outbound Tailscale, ahead of PostgreSQL, R2 backups, and monitoring.
+
+- :lucide-hard-drive: **[Side-Quest: PostgreSQL & pgAdmin](side-quests/postgres-pgadmin.md)**
+
+    ---
+
+    A shared PostgreSQL 18 on Coolify, a zero-exposed-port SSH tunnel, local pgAdmin 4, and a migration-based workflow.
 
 </div>

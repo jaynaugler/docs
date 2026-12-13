@@ -15,9 +15,10 @@ nav = [
     { "VPS Setup: Phase 2.5" = "self-hosting/vps-setup/phase-two-five.md" },
     { "VPS Setup: Phase 3" = "self-hosting/vps-setup/phase-three.md" },
   ] },
-  { "Deployment" = [
-    { "Overview" = "deployment/index.md" },
-    { "Deploy a New Project" = "deployment/deploy-a-new-project.md" },
+  { "Side-Quests" = [
+    { "Overview" = "side-quests/index.md" },
+    { "Deploy a New Project" = "side-quests/deploy-a-new-project.md" },
+    { "Self-Hosted PostgreSQL & pgAdmin" = "side-quests/postgres-pgadmin.md" },
   ] },
 ]
 

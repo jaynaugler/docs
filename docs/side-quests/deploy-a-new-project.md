@@ -1,9 +1,9 @@
 ---
-title: "Deploy a New Project"
+title: "Side-Quest: Deploy a New Project"
 description: "The per-project checklist for shipping a new app: Dockerfile, GitLab image name, Coolify resource, bootstrap script, and GitHub Actions."
 ---
 
-# Deploy a New Project
+# Side-Quest: Deploy a New Project
 
 The repeatable, per-project checklist for taking a fresh repo from scaffold to live on its own subdomain. This assumes the one-time infrastructure from [Phase 2.5: Zero-Exposure CI/CD](../self-hosting/vps-setup/phase-two-five.md) is already in place.
 
