@@ -116,6 +116,17 @@ Coolify's **Instance Backup** backs up its own internal Postgres database (`cool
 !!! info "What Does `0` Mean in Coolify Backup Retention?"
     In Coolify's local retention settings (*Backups to keep*, *Days to keep*, *Maximum storage*), **`0` means unlimited / uncapped**. That is completely fine for Phase 2 while Coolify's internal database is tiny. In **Phase 3**, we will configure proper retention limits alongside off-site S3 backups (using **Cloudflare R2**) and a self-hosted **PostgreSQL** database.
 
+!!! warning "A Coolify Backup Is Not a Backup of Your Infrastructure"
+    The Instance Backup above covers **only Coolify's own internal database** (`coolify-db`). It does **not** automatically back up:
+
+    - **Persistent application volumes** mounted into your containers.
+    - **Uploaded files** your apps store on disk.
+    - **Your apps' own databases**, such as a PostgreSQL instance you deploy later. Those need their own backup schedule.
+    - **Docker images.** Your registry holds the built images, and the server's local copies are not a backup.
+    - **Your complete VPS configuration**, such as UFW rules, SSH config, the Tailscale setup, and anything else you changed on the host.
+
+    These backups are also stored **on the same server** until Phase 3 adds off-site copies. If the VPS is lost, they are lost with it. Keep your `APP_KEY` in your password manager (see Phase 1), because the backups are useless without it.
+
 ---
 
 ## Phase 2 Gotchas Summary

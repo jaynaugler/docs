@@ -41,6 +41,12 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 
     Guides for running your own infrastructure.
 
+- :lucide-compass: **[Phase 0: Read This First](self-hosting/vps-setup/phase-zero.md)**
+
+    ---
+
+    What the self-hosting journey is and isn't: scope, assumptions, trust boundaries, and known limits.
+
 - :lucide-rocket: **[Phase 1: VPS Setup](self-hosting/vps-setup/phase-one.md)**
 
     ---

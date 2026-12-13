@@ -5,6 +5,9 @@ description: "The hardened Coolify + Tailscale + Cloudflare playbook for an unma
 
 # Phase 1: Self-Hosting on an OVHcloud VPS
 
+!!! info "New here? Read Phase 0 first"
+    [Phase 0: Read This First](phase-zero.md) covers the scope, assumptions, and trust boundaries for this whole series.
+
 A practical, end-to-end guide to turning a fresh unmanaged Ubuntu 26.04 VPS on OVHcloud into a locked-down, self-hosted PaaS (like a private, flat-rate Vercel/Heroku) with automatic HTTPS, wildcard subdomains, zero public SSH exposure, and Cloudflare DDoS/WAF protection.
 
 ---
