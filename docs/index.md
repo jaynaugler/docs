@@ -33,19 +33,17 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 
 ## Explore
 
+### Self-Hosting Journey
+
+Do these in order. Start with Phase 0.
+
 <div class="grid cards" markdown>
-
-- :lucide-server: **[Self-Hosting](self-hosting/index.md)**
-
-    ---
-
-    Guides for running your own infrastructure.
 
 - :lucide-compass: **[Phase 0: Read This First](self-hosting/vps-setup/phase-zero.md)**
 
     ---
 
-    What the self-hosting journey is and isn't: scope, assumptions, trust boundaries, and known limits.
+    Scope, assumptions, trust boundaries, and known limits.
 
 - :lucide-rocket: **[Phase 1: VPS Setup](self-hosting/vps-setup/phase-one.md)**
 
@@ -57,7 +55,7 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 
     ---
 
-    Smoke test, auto-patching, Discord alerts, Docker cleanup, and backups in Coolify.
+    Smoke test, auto-patching, Discord alerts, Docker cleanup, and local backups.
 
 - :lucide-git-branch: **[Phase 2.5: Zero-Exposure CI/CD](self-hosting/vps-setup/phase-two-five.md)**
 
@@ -65,17 +63,25 @@ Practical guides, setup playbooks, and hard-won fixes across web dev, backend, a
 
     Push-to-deploy with GitHub Actions, a container registry, and ephemeral Tailscale runners.
 
+- :lucide-database: **[Phase 3: Data, Backups, Monitoring & Mail](self-hosting/vps-setup/phase-three.md)**
+
+    ---
+
+    Sandbox cleanup and outbound Tailscale lockdown, ahead of R2 backups and monitoring.
+
+</div>
+
+### Side-Quests
+
+Optional detours, once the phases they build on are in place.
+
+<div class="grid cards" markdown>
+
 - :lucide-package-check: **[Side-Quest: Deploy a New Project](side-quests/deploy-a-new-project.md)**
 
     ---
 
     The per-project checklist from Dockerfile to a live subdomain with Coolify and GitHub Actions.
-
-- :lucide-database: **[Phase 3: Data, Backups, Monitoring & Mail](self-hosting/vps-setup/phase-three.md)**
-
-    ---
-
-    Clean up the test sandbox and lock down outbound Tailscale, ahead of PostgreSQL, R2 backups, and monitoring.
 
 - :lucide-hard-drive: **[Side-Quest: PostgreSQL & pgAdmin](side-quests/postgres-pgadmin.md)**
 

@@ -485,3 +485,51 @@ body[data-md-color-scheme="default"] .hero__gradient {
     transition: none;
   }
 }
+
+/* 11. HEADER FLY-OUT MENU (built by javascripts/header-menu.js) ----------- */
+.cat-menu { display: none; }
+@media screen and (min-width: 60em) {
+  .cat-menu { display: block; margin-inline: 0.5rem 1rem; }
+  .cat-menu__list { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  .cat-menu__item { position: relative; }
+  .cat-menu__trigger {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.45rem 0.8rem; border: 0; border-radius: 0.5rem;
+    background: none; color: var(--md-default-fg-color);
+    font: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  button.cat-menu__trigger::after {
+    content: ""; width: 0.4rem; height: 0.4rem;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+  .cat-menu__trigger:hover,
+  .cat-menu__trigger:focus-visible,
+  .cat-menu__trigger[aria-expanded="true"] {
+    color: var(--md-accent-fg-color); background-color: var(--cat-tint);
+  }
+  .cat-menu__panel {
+    display: none; position: absolute; top: 100%; left: 0; z-index: 10;
+    min-width: 17rem; margin: 0; padding: 0.4rem; list-style: none;
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--cat-hairline-strong); border-radius: 0.75rem;
+    box-shadow: 0 16px 40px -16px var(--cat-glow);
+  }
+  /* Invisible bridge so the pointer can travel from trigger to panel */
+  .cat-menu__panel::before { content: ""; position: absolute; inset: -0.5rem 0 auto 0; height: 0.5rem; }
+  .cat-menu__item:hover > .cat-menu__panel,
+  .cat-menu__item:focus-within > .cat-menu__panel,
+  .cat-menu__item.is-open > .cat-menu__panel { display: block; }
+  .cat-menu__panel a {
+    display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+    color: var(--md-default-fg-color); font-size: 0.8rem; text-decoration: none;
+  }
+  .cat-menu__panel a:hover,
+  .cat-menu__panel a:focus-visible { background-color: var(--cat-tint); color: var(--md-accent-fg-color); }
+  .cat-menu__panel a[aria-current="page"] {
+    color: var(--md-primary-fg-color); font-weight: 600;
+    box-shadow: inset 3px 0 0 0 var(--md-primary-fg-color);
+  }
+}
