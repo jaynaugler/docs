@@ -123,6 +123,7 @@ Outbound app email (**Resend**) lives on a dedicated subdomain (`mail.example.co
 - **Setup:** [Phase 1: VPS hardening](phase-one.md) (initial firewall hardening, Tailscale ACLs), [Phase 2: Coolify day-2 polish](phase-two.md), and [Phase 2.5: Zero-exposure CI/CD](phase-two-five.md)
 - **Backups & monitoring:** [Phase 3: Data, Backups & Monitoring](phase-three.md)
 - **Side-Quest, ingress:** [Cloudflare Tunnel & Origin Lockdown](../../side-quests/cloudflare-tunnel.md)
+- **Side-Quest, credentials:** [Credential Rotation](../../side-quests/credential-rotation.md)
 - **Side-Quest, database:** [Self-Hosted PostgreSQL & pgAdmin](../../side-quests/postgres-pgadmin.md)
 - **Side-Quest, mail:** [Transactional Email (Resend) & DNS Lockdown](../../side-quests/transactional-email-resend.md)
 - **Side-Quest, new apps:** [Deploy a New Project](../../side-quests/deploy-a-new-project.md)

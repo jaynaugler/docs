@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Side-Quest: Cloudflare Tunnel](side-quests/cloudflare-tunnel.md){ .md-button .hero__secondary }
+[Latest: Side-Quest: Credential Rotation](side-quests/credential-rotation.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -88,6 +88,12 @@ Optional detours, once the phases they build on are in place.
     ---
 
     The per-project checklist from Dockerfile to a live subdomain with Coolify and GitHub Actions.
+
+- :lucide-key-round: **[Side-Quest: Credential Rotation](side-quests/credential-rotation.md)**
+
+    ---
+
+    Why "never expires" isn't a plan, plus a safe add-switch-test-revoke routine and a checklist for every token in the stack.
 
 - :lucide-shield-check: **[Side-Quest: Cloudflare Tunnel & Origin Lockdown](side-quests/cloudflare-tunnel.md)**
 

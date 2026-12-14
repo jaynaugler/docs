@@ -209,7 +209,7 @@ Pull the key from the VPS and store it in your password manager alongside your R
 ssh ovh-vps "sudo grep -E '^(APP_KEY|APP_PREVIOUS_KEYS)=' /data/coolify/source/.env"
 ```
 
-Confirm the output includes `APP_KEY=base64:...` and verify it is saved off-box.
+Confirm the output includes `APP_KEY=base64:...` and verify it is saved off-box. Unlike the other credentials in this stack, don't rotate `APP_KEY` as routine maintenance; see [Credential Rotation](../../side-quests/credential-rotation.md).
 
 ---
 

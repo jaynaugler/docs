@@ -1,13 +1,18 @@
 ---
-title: "Phase 2.5: Zero-Exposure CI/CD Pipeline"
+title: "Phase 2.5: Zero-Exposure* CI/CD Pipeline"
 description: "Wiring up GitHub Actions, a single GitLab Container Registry hub, ephemeral Tailscale runners, and Coolify Docker Image deployments with zero public admin surface."
 ---
 
-# Phase 2.5: Zero-Exposure CI/CD Pipeline
+# Phase 2.5: Zero-Exposure\* CI/CD Pipeline
 
 With Phase 1 and Phase 2 done, your VPS is hardened and self-maintaining. Now it's time to wire up **push-to-deploy** without giving up our zero-public-admin posture—and without letting heavy Node/TypeScript builds OOM your VPS.
 
 (Spoiler: I picked the hardest option on purpose. It's a personality trait.)
+
+!!! note "\*Zero-Exposure"
+    Not *actually* zero. More like mostly zero. The essence of zero. Super almost not quite, sorta kinda not-really zero.
+
+    What it precisely means: the **administrative and CI path** (Coolify's dashboard and deploy API, plus SSH) is never reachable from the public internet. It's reachable only over Tailscale. It does **not** mean the whole setup is invisible: your apps are public by design, the VPS still has a public IP and an outbound Cloudflare Tunnel, and the registry is pulled over the public internet. Think "private CI/CD for a Tailscale-only Coolify instance." Less catchy, more accurate, so I kept the catchy title and added this footnote.
 
 ---
 
@@ -58,7 +63,7 @@ We use one private GitLab project as a personal Docker Hub for all of your apps.
     * Go to **Settings → Packages and registries → Cleanup policies** and toggle it **On**.
     * Set it to run **every day**, keep tags matching `latest`, keep the **5 most recent tags** per image, and remove older tags after **7 days**.
 3. **Create two scoped Deploy Tokens** under **Settings → Repository → Deploy tokens** (save both usernames and passwords in your password manager right away):
-    * **VPS Pull Token:** Name it `vps-pull`, leave expiration blank, and check **only** `read_registry`.
+    * **VPS Pull Token:** Name it `vps-pull`, leave expiration blank (and put a yearly [rotation](../../side-quests/credential-rotation.md) reminder in your calendar), and check **only** `read_registry`.
     * **CI Push Token:** Name it `gh-actions-push`, leave expiration blank, and check **both** `read_registry` and `write_registry`.
 
 !!! warning "Gotcha: Refresh After Creating the First Token"
@@ -138,7 +143,7 @@ By default, Tailscale lets every device talk to every other device. We'll restri
     * *(Do **not** enter a single IP—ephemeral GitHub Actions runners get a brand-new `100.x.x.x` IP on every run.)*
 3. Create a new API token named `gh-actions-deploy`:
     * Select **only** the **`deploy`** permission.
-    * Set expiration to **Never** (safe here because it's `deploy`-only and locked to Tailscale).
+    * Set expiration to **Never** (safe here because it's `deploy`-only and locked to Tailscale). "Never" still means you should rotate it eventually; see [Credential Rotation](../../side-quests/credential-rotation.md).
     * Save the token in your password manager.
 
 **Verify (Dry Run):**

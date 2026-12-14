@@ -137,7 +137,7 @@ This brings in `deploy.yml`, a small caller workflow that uses the reusable work
     * `--dry-run` previews the secrets, the diff against any existing workflow, and the generated `deploy.yml`.
     * `--pr` proposes `deploy.yml` in a pull request instead of committing it. Use it when the default branch is protected.
     * `--secrets-only` pushes secrets without touching the workflow. Use it for repos where you've customized `deploy.yml`, or after rotating a credential.
-    * `--rotate KEY` changes one vault entry. Run it once, then `--secrets-only` on each repo.
+    * `--rotate KEY` changes one vault entry. Run it once, then `--secrets-only` on each repo. The full why and how is in [Credential Rotation](credential-rotation.md).
 
     See the [`ci-templates` README](https://github.com/jaynaugler/ci-templates#bootstrapping-a-repo) for the full details.
 
