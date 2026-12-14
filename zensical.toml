@@ -23,6 +23,7 @@ nav = [
   { "Side-Quests" = [
     { "Overview" = "side-quests/index.md" },
     { "Deploy a New Project" = "side-quests/deploy-a-new-project.md" },
+    { "Cloudflare Tunnel & Origin Lockdown" = "side-quests/cloudflare-tunnel.md" },
     { "Self-Hosted PostgreSQL & pgAdmin" = "side-quests/postgres-pgadmin.md" },
     { "Transactional Email (Resend)" = "side-quests/transactional-email-resend.md" },
     { "What's Next? (Backlog)" = "side-quests/whats-next.md" },

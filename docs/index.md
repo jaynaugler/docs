@@ -15,7 +15,7 @@ hide:
 Practical guides, setup playbooks, and hard-won fixes across web dev, backend, and self-hosting. Mostly for future me and a few peers—steal whatever's useful.
 
 [Browse the docs](self-hosting/index.md){ .md-button .md-button--primary }
-[Latest: Side-Quest: What's Next?](side-quests/whats-next.md){ .md-button .hero__secondary }
+[Latest: Side-Quest: Cloudflare Tunnel](side-quests/cloudflare-tunnel.md){ .md-button .hero__secondary }
 
 </div>
 
@@ -88,6 +88,12 @@ Optional detours, once the phases they build on are in place.
     ---
 
     The per-project checklist from Dockerfile to a live subdomain with Coolify and GitHub Actions.
+
+- :lucide-shield-check: **[Side-Quest: Cloudflare Tunnel & Origin Lockdown](side-quests/cloudflare-tunnel.md)**
+
+    ---
+
+    Move ingress to an outbound `cloudflared` tunnel with strict TLS and close ports 80 and 443 on every firewall layer.
 
 - :lucide-hard-drive: **[Side-Quest: PostgreSQL & pgAdmin](side-quests/postgres-pgadmin.md)**
 

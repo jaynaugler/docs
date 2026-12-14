@@ -38,12 +38,17 @@ Tick these off before opening your terminal:
 
 ## 1. Architecture & Tool Stack
 
-The goal of this setup is **zero public administrative surface**. The public internet can only talk to your web apps through Cloudflare on ports `80` and `443`. SSH, Coolify's dashboard, and databases are invisible to internet scanners.
+The goal of this setup is **zero public administrative surface**. At the end of this phase, the public internet can only talk to your web apps through Cloudflare on ports `80` and `443`; the [Cloudflare Tunnel side-quest](../../side-quests/cloudflare-tunnel.md) then closes even those. SSH, Coolify's dashboard, and databases are invisible to internet scanners.
+
+!!! warning "Lessons Learned: Proxying Does Not Lock Down the Origin"
+    Opening ports `80` and `443` to the public internet, even behind Cloudflare's proxy, leaves your VPS origin IP directly reachable. Automated scanners (such as Shodan and Censys) sweep IPv4 on port `443`, read your domain off the Origin Certificate's SAN field, and can send traffic straight to Traefik, bypassing Cloudflare's WAF and any future Access gates.
+
+    **Recommended:** Before moving on to Phase 2, jump to [Side-Quest: Cloudflare Tunnel & Origin Lockdown](../../side-quests/cloudflare-tunnel.md) to switch ingress to an outbound `cloudflared` tunnel with strict TLS and close ports `80` and `443` across your upstream firewall, UFW, and `DOCKER-USER`.
 
 ```
 PUBLIC VISITORS (HTTPS)
   Browser ──▶ Cloudflare Edge (WAF / Orange Cloud / Full Strict SSL)
-                ──▶ OVHcloud Edge Firewall (IPv4: permits 80/443 only)
+                ──▶ OVHcloud Edge Firewall (IPv4: permits 80/443 only; closed by the Tunnel side-quest)
                       ──▶ Coolify Traefik Proxy (15-yr Cloudflare Origin Cert)
                             ──▶ Your Dockerized Apps (Internal Docker Network)
                                   └──▶ Databases (Internal only, zero host ports)
@@ -350,7 +355,7 @@ Never assume firewall rules work—probe your server from the outside.
     done
     ```
 
-    *Expected:* Only `80` and `443` succeed; every other port times out.
+    *Expected:* Only `80` and `443` succeed; every other port times out. (After the [Cloudflare Tunnel side-quest](../../side-quests/cloudflare-tunnel.md), `80` and `443` time out too.)
 
 2. **Audit Docker container bindings on the VPS:**
 
