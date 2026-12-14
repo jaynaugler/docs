@@ -14,6 +14,7 @@ nav = [
   { "Self-Hosting Journey" = [
     { "Overview" = "self-hosting/index.md" },
     { "VPS Setup: Phase 0" = "self-hosting/vps-setup/phase-zero.md" },
+    { "Architecture Overview" = "self-hosting/vps-setup/architecture-overview.md" },
     { "VPS Setup: Phase 1" = "self-hosting/vps-setup/phase-one.md" },
     { "VPS Setup: Phase 2" = "self-hosting/vps-setup/phase-two.md" },
     { "VPS Setup: Phase 2.5" = "self-hosting/vps-setup/phase-two-five.md" },

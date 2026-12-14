@@ -45,6 +45,12 @@ Do these in order. Start with Phase 0.
 
     Scope, assumptions, trust boundaries, and known limits.
 
+- :lucide-network: **[Architecture Overview](self-hosting/vps-setup/architecture-overview.md)**
+
+    ---
+
+    The whole stack in one diagram: private networking, off-box builds, backups, and monitoring.
+
 - :lucide-rocket: **[Phase 1: VPS Setup](self-hosting/vps-setup/phase-one.md)**
 
     ---

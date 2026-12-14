@@ -101,4 +101,4 @@ Better to know these up front than to discover them later.
 - [ ] You know the setup is a single server with staged backups.
 - [ ] You have a password manager ready. Phase 1 needs one from the first step.
 
-Ready? Start with [Phase 1: VPS Setup](phase-one.md).
+Ready? Take a look at the [Architecture Overview](architecture-overview.md) to see how the pieces fit together, then start with [Phase 1: VPS Setup](phase-one.md).
