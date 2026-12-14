@@ -5,6 +5,8 @@ description: "A shared PostgreSQL 18 instance on Coolify, a zero-exposed-port SS
 
 # Side-Quest: Self-Hosted PostgreSQL & Local pgAdmin 4
 
+Databases are where "it works on my machine" turns into "where did my data go." Let's make that second one less likely.
+
 This guide assumes the VPS, Coolify, and CI/CD pipeline from [Phase 1](../self-hosting/vps-setup/phase-one.md) through [Phase 2.5](../self-hosting/vps-setup/phase-two-five.md) are already in place. It covers:
 
 1. Deploying a shared PostgreSQL 18 instance on the OVH VPS via Coolify.

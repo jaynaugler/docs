@@ -5,11 +5,13 @@ description: "Switch public ingress to an outbound cloudflared tunnel with stric
 
 # Side-Quest: Cloudflare Tunnel & Origin Lockdown
 
+Think of this as the sequel to "I opened `80` and `443` behind Cloudflare and called it secure."
+
 Proxying your DNS through Cloudflare hides your VPS IP from casual lookups, but leaving ports `80` and `443` open to the public internet still leaves your origin directly reachable. Automated scanners (such as Shodan and Censys) sweep IPv4 on port `443`, read your domain off your Origin Certificate's SAN field, and can send traffic straight to Traefik, bypassing Cloudflare's WAF, rate limits, and any future Access gates.
 
 This side-quest switches public ingress to an outbound **Cloudflare Tunnel (`cloudflared`)** running as a lightweight host `systemd` service, validates Traefik's Origin Certificate strictly over loopback, and closes public ports `80` and `443` across every firewall layer.
 
-This builds on [Phase 1](../self-hosting/vps-setup/phase-one.md), where the firewall layers and Origin Certificate were first set up.
+This builds on [Phase 1](../self-hosting/vps-setup/phase-one.md), where the firewall layers and Origin Certificate were first set up. You can do it any time after Phase 1: if you've already finished Phase 1 (or even later phases), go straight to it. Nothing needs to be redone, and your existing Traefik Origin Certificate keeps working.
 
 !!! note "Why Host `systemd` Instead of Docker?"
     Running `cloudflared` directly on the Linux host (~25 MB RAM) keeps ingress decoupled from Docker and Coolify. Restarting, upgrading, or troubleshooting Coolify will never sever your tunnel connection.
@@ -228,7 +230,7 @@ sudo ip6tables -L DOCKER-USER -n -v --line-numbers
 sudo journalctl -u cloudflared -n 15 --no-pager
 ```
 
-Your VPS now has **zero exposed public ports** on both IPv4 and IPv6, with all public web traffic authenticated and encrypted through Cloudflare Tunnel.
+Your VPS now has **zero exposed public ports** on both IPv4 and IPv6, with all public web traffic authenticated and encrypted through Cloudflare Tunnel. Congratulations, you're now the world's most boring target. That's the goal.
 
 ---
 

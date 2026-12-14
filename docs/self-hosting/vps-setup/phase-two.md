@@ -7,7 +7,7 @@ description: "Verifying your proxy pipeline, enabling automated security patchin
 
 Phase 1 did the heavy lifting—your Ubuntu 26.04 VPS is locked down behind Tailscale, OVHcloud's Edge Firewall, UFW, an IPv6 `DOCKER-USER` block, and a 15-year Cloudflare Origin Certificate.
 
-Phase 2 is the quick, ~15-minute **Day-2 polish** inside Coolify's UI. No SSH, no `iptables`, and no firewall wrestling required. By the end of this phase, your server will patch itself, clean up dangling Docker builds automatically, alert you in Discord if anything breaks, and track its own resource usage.
+Phase 2 is the quick, ~15-minute **Day-2 polish** inside Coolify's UI. No SSH, no `iptables`, and no firewall wrestling required. This is the one phase where you can't lock yourself out, so enjoy the break. By the end of this phase, your server will patch itself, clean up dangling Docker builds automatically, alert you in Discord if anything breaks, and track its own resource usage.
 
 !!! info "Prerequisites"
     Before starting Phase 2, make sure you have completed **Phase 1** and can reach your Coolify dashboard over Tailscale at `http://YOUR_TAILSCALE_IP:8000`. You will also need a free **Discord** account for server notifications.

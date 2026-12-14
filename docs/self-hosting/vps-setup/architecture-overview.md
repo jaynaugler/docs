@@ -17,6 +17,8 @@ A self-hosted production stack built around a single flat-rate Linux VPS, design
 
 Self-hosting usually fails in one of two ways: people either stop at `docker compose up -d` (leaving ports exposed, backups unverified, and downtime invisible) or over-engineer a multi-node cluster for apps that could comfortably run on one box.
 
+None of this is novel. It's just the stuff I wish I'd set up *before* the 3 a.m. version of me found out why it matters.
+
 This architecture takes a middle path built on three core ideas:
 
 1. **Make the VPS disposable:** Source code lives in GitHub, built images live in the GitLab Container Registry, and daily backups land off-site in Cloudflare R2. If the server dies tomorrow, nothing irreplaceable dies with it.

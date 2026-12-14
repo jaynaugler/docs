@@ -7,6 +7,8 @@ description: "Wiring up GitHub Actions, a single GitLab Container Registry hub, 
 
 With Phase 1 and Phase 2 done, your VPS is hardened and self-maintaining. Now it's time to wire up **push-to-deploy** without giving up our zero-public-admin posture—and without letting heavy Node/TypeScript builds OOM your VPS.
 
+(Spoiler: I picked the hardest option on purpose. It's a personality trait.)
+
 ---
 
 ## Choose Your Own Adventure (The 4 Git Deployment Paths)

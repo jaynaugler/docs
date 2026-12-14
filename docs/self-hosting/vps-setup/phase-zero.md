@@ -5,7 +5,7 @@ description: "What the self-hosting journey is and isn't: scope, assumptions, tr
 
 # Phase 0: Read This First
 
-This is the "before you start" page for the whole self-hosting series. It sets expectations: what you are building, what it costs you in time and trust, and where the edges are. Nothing here needs a terminal.
+This is the "before you start" page for the whole self-hosting series. It sets expectations: what you are building, what it costs you in time and trust, and where the edges are. Nothing here needs a terminal, so this is the safest page in the series. Enjoy it.
 
 ---
 
@@ -101,4 +101,4 @@ Better to know these up front than to discover them later.
 - [ ] You know the setup is a single server with staged backups.
 - [ ] You have a password manager ready. Phase 1 needs one from the first step.
 
-Ready? Take a look at the [Architecture Overview](architecture-overview.md) to see how the pieces fit together, then start with [Phase 1: VPS Setup](phase-one.md).
+Still here? Good sign. Take a look at the [Architecture Overview](architecture-overview.md) to see how the pieces fit together, then start with [Phase 1: VPS Setup](phase-one.md).

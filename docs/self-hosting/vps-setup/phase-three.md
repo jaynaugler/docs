@@ -350,6 +350,6 @@ Wire Coolify's built-in notifications into `#ops-alerts` for active failure diag
 
 ## What's Next
 
-Phase 3 is complete: off-site backups and external monitoring are in place.
+Phase 3 is complete: off-site backups and external monitoring are in place. Your server can now fail loudly instead of quietly, which is the entire point.
 
 When an app needs to send email (contact forms, password resets, magic links), follow the [Transactional Email (Resend) & DNS Lockdown](../../side-quests/transactional-email-resend.md) side-quest.

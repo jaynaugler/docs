@@ -5,7 +5,7 @@ description: "The per-project checklist for shipping a new app: Dockerfile, GitL
 
 # Side-Quest: Deploy a New Project
 
-The repeatable, per-project checklist for taking a fresh repo from scaffold to live on its own subdomain. This assumes the one-time infrastructure from [Phase 2.5: Zero-Exposure CI/CD](../self-hosting/vps-setup/phase-two-five.md) is already in place.
+The repeatable, per-project checklist for taking a fresh repo from scaffold to live on its own subdomain. It exists because I kept forgetting the same two steps. This assumes the one-time infrastructure from [Phase 2.5: Zero-Exposure CI/CD](../self-hosting/vps-setup/phase-two-five.md) is already in place.
 
 The other half of the pipeline is [`ci-templates`](https://github.com/jaynaugler/ci-templates). It holds the reusable GitHub Actions workflow, the Dockerfile templates, and the bootstrap script used below. Set it up locally once before your first deploy.
 

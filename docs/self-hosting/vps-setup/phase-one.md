@@ -10,6 +10,8 @@ description: "The hardened Coolify + Tailscale + Cloudflare playbook for an unma
 
 A practical, end-to-end guide to turning a fresh unmanaged Ubuntu 26.04 VPS on OVHcloud into a locked-down, self-hosted PaaS (like a private, flat-rate Vercel/Heroku) with automatic HTTPS, wildcard subdomains, zero public SSH exposure, and Cloudflare DDoS/WAF protection.
 
+Budget an evening and keep a password manager open. Getting locked out of your own server is educational, but not in a fun way.
+
 ---
 
 ## Before You Start (Prerequisites)
@@ -41,6 +43,8 @@ Tick these off before opening your terminal:
 The goal of this setup is **zero public administrative surface**. At the end of this phase, the public internet can only talk to your web apps through Cloudflare on ports `80` and `443`; the [Cloudflare Tunnel side-quest](../../side-quests/cloudflare-tunnel.md) then closes even those. SSH, Coolify's dashboard, and databases are invisible to internet scanners.
 
 !!! warning "Lessons Learned: Proxying Does Not Lock Down the Origin"
+    Yes, the steps below have you open `80` and `443`. I wrote them, shipped them, and learned better afterwards. Consider this my apology in admonition form.
+
     Opening ports `80` and `443` to the public internet, even behind Cloudflare's proxy, leaves your VPS origin IP directly reachable. Automated scanners (such as Shodan and Censys) sweep IPv4 on port `443`, read your domain off the Origin Certificate's SAN field, and can send traffic straight to Traefik, bypassing Cloudflare's WAF and any future Access gates.
 
     **Recommended:** Before moving on to Phase 2, jump to [Side-Quest: Cloudflare Tunnel & Origin Lockdown](../../side-quests/cloudflare-tunnel.md) to switch ingress to an outbound `cloudflared` tunnel with strict TLS and close ports `80` and `443` across your upstream firewall, UFW, and `DOCKER-USER`.
